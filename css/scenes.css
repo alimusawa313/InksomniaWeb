@@ -40,8 +40,8 @@ main { position: relative; z-index: 2; }
 .tag-body .fill { fill: var(--cream); }
 .tag-body .scribble-hand path, .tag-body .scribble-hand { color: var(--cream); }
 html.on-cream .chrome { color: var(--night); }
-.chrome::before { content: ""; position: absolute; inset: 0 0 -22px 0; z-index: -1; background: linear-gradient(rgba(31, 63, 209, 0.9) 45%, rgba(31, 63, 209, 0)); pointer-events: none; transition: background 0.5s ease; }
-html.on-cream .chrome::before { background: linear-gradient(rgba(251, 251, 248, 0.95) 45%, rgba(251, 251, 248, 0)); }
+.chrome::before { content: ""; position: absolute; inset: 0 0 -34px 0; z-index: -1; background: linear-gradient(rgba(31, 63, 209, 1) 55%, rgba(31, 63, 209, 0)); pointer-events: none; transition: background 0.5s ease; }
+html.on-cream .chrome::before { background: linear-gradient(rgba(251, 251, 248, 1) 55%, rgba(251, 251, 248, 0)); }
 html.on-cream .tag-body { color: var(--cream); }
 html.on-cream .tag-body .fill { fill: var(--night); }
 @keyframes tag-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
@@ -75,46 +75,50 @@ html.in-day .night-clock { opacity: 0; }
 .whisper { min-height: 1.3em; font: 700 clamp(26px, 2.2vw, 52px)/1.15 var(--font); margin: 0.4em 0 0; }
 .scene-copy { position: relative; z-index: 3; }
 
-/* ---------- 1. the title sits behind the sofa ---------- */
-.hero { position: relative; min-height: 100svh; overflow: hidden; }
+/* ---------- 1. the hero: name and words on the left in open sky, the girl on her sofa to the right ---------- */
+.hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: calc(var(--head-h) + 5svh) var(--margin) 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
 .hero-sky, .hero-front { position: absolute; inset: 0; pointer-events: none; }
-.hero-sky { z-index: 1; } .hero-title { z-index: 2; } .hero-front { z-index: 3; } .hero-text { z-index: 4; }
+.hero-sky { z-index: 1; } .hero-front { z-index: 3; } .hero-title, .hero-text { position: relative; z-index: 4; }
 .layer { position: absolute; max-width: none; height: auto; will-change: transform; user-select: none; -webkit-user-drag: none; }
-.l-window { left: -4vw; top: 31svh; width: min(56vw, 112svh); -webkit-mask-image: radial-gradient(ellipse 68% 66% at 52% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 68% 66% at 52% 48%, #000 62%, transparent 100%); }
-.l-far { left: -6vw; bottom: -2svh; width: 112vw; opacity: 0.85; }
-.l-girl { left: 24vw; bottom: -19svh; width: min(62vw, 118svh); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
-.l-near { left: -6vw; bottom: -14svh; width: 112vw; }
-.hero-title { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + 13svh); margin: 0; text-align: center; line-height: 0.82; }
-.hero-title span { display: block; font: 700 min(19.2vw, 36svh)/0.9 var(--font); letter-spacing: -0.015em; text-shadow: 0 0 40px rgba(12, 27, 120, 0.55); -webkit-text-stroke: 0.075em var(--night); paint-order: stroke fill; }
-.hero-text { position: absolute; left: var(--margin); top: calc(var(--head-h) + 2px); max-width: min(21em, 36vw); text-shadow: 0 0 14px var(--night), 0 0 4px var(--night); }
-.hero-text .lead { font-size: clamp(22px, min(1.7vw, 3svh), 42px); line-height: 1.2; margin: 0 0 0.6em; }
+.hero-title { margin: 0; line-height: 0.8; }
+.hero-title span { display: inline-block; white-space: nowrap; font: 700 min(11.2vw, 19svh)/0.85 var(--font); letter-spacing: -0.01em; text-shadow: 0 0 34px rgba(12, 27, 120, 0.6); }
+.hero-text { max-width: min(19em, 38vw); margin-top: clamp(14px, 3svh, 40px); text-shadow: 0 0 14px var(--night), 0 0 4px var(--night); }
+.hero-text .lead { font-size: clamp(22px, min(1.75vw, 3.1svh), 42px); line-height: 1.22; margin: 0 0 0.6em; }
 .hero-text .kicker { margin-bottom: 0.7em; }
 .clock { font-weight: 700; margin: 0; font-size: clamp(22px, 1.6vw, 40px); }
-.scroll-hint { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: clamp(20px, 1.4vw, 24px); text-shadow: 0 0 12px var(--night); pointer-events: none; }
+/* wide screens: the window and the moon behind her head, the sofa running off the right edge */
+.l-window { left: 47vw; top: calc(var(--head-h) + 2svh); width: min(48vw, 92svh); -webkit-mask-image: radial-gradient(ellipse 66% 64% at 52% 48%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 66% 64% at 52% 48%, #000 60%, transparent 100%); }
+.l-far { left: -6vw; bottom: -2svh; width: 112vw; opacity: 0.85; }
+.l-girl { left: 39vw; bottom: -14svh; width: min(64vw, 118svh); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); }
+.l-near { left: -6vw; bottom: -16svh; width: 112vw; }
+.scroll-hint { position: absolute; z-index: 5; left: var(--margin); bottom: calc(26px + env(safe-area-inset-bottom)); margin: 0; font-size: clamp(20px, 1.4vw, 24px); text-shadow: 0 0 12px var(--night); pointer-events: none; }
 .scroll-hint span { display: inline-block; animation: nudge 2.6s ease-in-out infinite; }
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint span { animation: none; } }
 
-@media (max-width: 899px), (orientation: portrait) {
-  .hero { min-height: max(100svh, 700px); display: flex; flex-direction: column; }
-  .hero-title { position: relative; top: auto; left: auto; right: auto; padding-top: calc(var(--head-h) + 3svh); text-align: left; padding-inline: var(--margin); }
-  .hero-title span { font-size: min(23vw, 26svh); }
-  .hero-text { position: relative; inset: auto; max-width: 26em; margin: 10px var(--margin) 0; }
-  .l-window { left: -12vw; top: 57%; width: 120vw; }
-  .l-far { left: -10vw; bottom: 4svh; width: 130vw; }
-  .l-girl { left: -6vw; bottom: 0; width: 120vw; }
-  .l-near { left: -10vw; bottom: -6svh; width: 130vw; }
-  .scroll-hint { bottom: calc(60px + env(safe-area-inset-bottom)); text-align: right; padding-right: var(--margin); }
+/* tall screens (phones, tablets standing up): words on top, the picture fills the lower half */
+@media (orientation: portrait) {
+  .hero { min-height: max(100svh, 640px); }
+  .hero-title span { font-size: min(calc((100vw - 2 * var(--margin)) / 4), 17svh); }
+  .hero-text { max-width: 26em; }
+  .l-window { left: 30vw; top: auto; bottom: 22svh; width: 82vw; }
+  .l-far { left: -10vw; bottom: 2svh; width: 130vw; }
+  .l-girl { left: -4vw; bottom: -2svh; width: 112vw; }
+  .l-near { left: -10vw; bottom: -8svh; width: 130vw; }
+  .scroll-hint { display: none; }
 }
-@media (max-width: 899px) and (orientation: landscape) {
-  /* a phone on its side: title and words side by side, picture below them */
-  .hero { min-height: 640px; }
-  .hero-title { text-align: left; left: var(--margin); right: auto; top: calc(var(--head-h) - 6px); }
-  .hero-title span { font-size: 22vw; }
-  .hero-text { position: absolute; right: var(--margin); left: auto; width: 44vw; max-width: none; padding-top: 0; top: calc(var(--head-h) + 6px); }
-  .l-window { top: 150px; left: -4vw; width: 60vw; }
-  .l-far { bottom: 0; } .l-near { bottom: -80px; }
-  .l-girl { left: 28vw; bottom: -40px; width: 58vw; }
+@media (orientation: portrait) and (min-width: 700px) {
+  .l-girl { left: 8vw; width: 96vw; } .l-window { left: 40vw; width: 64vw; bottom: 26svh; }
+}
+/* a phone on its side: name and words left, the girl small at the right */
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero { min-height: 100svh; padding-top: calc(var(--head-h) + 2px); }
+  .hero-title span { font-size: min(11vw, 22svh); }
+  .hero-text { max-width: 46vw; }
+  .hero-text .lead { font-size: 20px; }
+  .l-window { left: 52vw; top: 20svh; width: 44vw; }
+  .l-girl { left: 46vw; bottom: -10svh; width: 56vw; }
   .scroll-hint { display: none; }
 }
 
@@ -164,9 +168,7 @@ html.in-day .night-clock { opacity: 0; }
 @media (max-width: 899px), (orientation: portrait) { .talks .stage { padding-bottom: 20px; } }
 html.fly .breath { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; z-index: 4; }
 html.fly .breath li { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
-html.fly .breath li[data-d="1"] { font-size: clamp(26px, 3.3vw, 80px); }
-html.fly .breath li[data-d="2"] { font-size: clamp(22px, 2.5vw, 60px); opacity: 0; }
-html.fly .breath li[data-d="3"] { font-size: clamp(20px, 1.9vw, 44px); filter: blur(0.6px); }
+html.fly .breath li { font-size: clamp(26px, 2.8vw, 64px); }
 
 /* the drawing: a picture taped up, drawn in pen, then filled in */
 .frame { position: relative; margin: 0; justify-self: center; width: calc(var(--art-h) * 0.8); max-width: 100%; aspect-ratio: 4 / 5; min-width: 0; }
@@ -187,10 +189,12 @@ html.fly .breath li[data-d="3"] { font-size: clamp(20px, 1.9vw, 44px); filter: b
 .curtain-stage { position: relative; justify-self: center; height: var(--art-h); aspect-ratio: 3 / 4; max-width: 100%; z-index: 2; }
 .cartoon { position: absolute; inset: 0; margin: 0; }
 .cartoon img { width: 100%; height: 100%; object-fit: cover; }
-.curtain { position: absolute; top: -14px; bottom: -6px; width: 52%; z-index: 2; color: var(--cream); }
-.curtain svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.curtain .fill { fill: #16299f; }
-.curtain.cl { left: -8px; transform-origin: 0 50%; } .curtain.cr { right: -8px; transform-origin: 100% 50%; }
+.curtain { position: absolute; top: -10px; bottom: -18px; width: 54%; z-index: 2; }
+.curtain img { width: 100%; height: 100%; object-fit: fill; filter: drop-shadow(0 6px 10px rgba(12, 27, 120, 0.35)); }
+.curtain.cl { left: -14px; transform-origin: 0 50%; } .curtain.cr { right: -14px; transform-origin: 100% 50%; }
+.curtain.cr img { transform: scaleX(-1); }
+.rod { position: absolute; z-index: 3; left: -34px; right: -34px; top: -22px; width: calc(100% + 68px); height: 24px; color: var(--cream); transition: color 0.5s ease; }
+html.on-cream .rod { color: var(--night); }
 .verse { margin: 1.1em 0 0; padding: 0; max-width: 22em; }
 .verse p { margin: 0; font-size: clamp(22px, min(1.9vw, 3svh), 44px); line-height: 1.2; }
 .verse .verse-tag { font-size: 0.8em; opacity: 0.85; margin-bottom: 0.2em; }
@@ -216,7 +220,7 @@ html.js:not(.calm) .morning .scene-copy { color: var(--ink-now, var(--cream)); }
 @media (min-width: 800px) { .end-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
 .end h2 { font-size: clamp(44px, 7vw, 170px); }
 .small { font-size: 0.78em; opacity: 0.85; }
-.desk { position: relative; display: grid; justify-items: center; padding-top: 120px; }
+.desk { position: relative; display: grid; justify-items: center; padding-top: 20px; }
 .desk .phone { color: var(--night); width: min(100%, 520px); }
 .desk .phone .fill { fill: var(--cream); }
 .desk .phone .marks { display: none; }
@@ -233,7 +237,7 @@ html:not(.js) .night-clock, html:not(.js) .grain { display: none; }
 .lamp { position: absolute; z-index: 0; left: 50%; top: -29.5%; width: calc(var(--pw) * 2.3); max-width: none; height: auto; transform: translateX(-60%); pointer-events: none; }
 .smoke { position: absolute; z-index: 1; max-width: none; height: auto; pointer-events: none; will-change: transform; }
 .s-far { right: 0; bottom: -10svh; width: 70vw; opacity: 0.8; }
-.s-near { z-index: 2; right: -6vw; bottom: -14svh; width: 56vw; opacity: 0.35; }
+.s-near { z-index: 1; right: -6vw; bottom: -14svh; width: 56vw; opacity: 0.22; }
 @media (max-width: 899px), (orientation: portrait) {
   .s-far { left: -10vw; width: 150vw; } .s-near { right: -30vw; width: 160vw; }
 }
@@ -249,15 +253,49 @@ html:not(.js) .night-clock, html:not(.js) .grain { display: none; }
 .ground { position: absolute; z-index: 0; left: -6vw; bottom: -8svh; width: 112vw; max-width: none; height: auto; opacity: 0.55; pointer-events: none; will-change: transform; }
 
 /* without scripts, or with reduced motion, the curtains are already open and the morning is plain */
-html.calm .curtain, html:not(.js) .curtain { transform: scaleX(0.16); }
+html.calm .curtain, html:not(.js) .curtain { transform: scaleX(0.26); }
 html:not(.js) .sound { display: none; }
 html.calm .sky { --g1: 100%; --g2: 118%; --g3: 155%; }
 html.calm .morning .scene-copy, html.calm .morning .curtain { color: var(--night); }
 
 @media (max-width: 899px), (orientation: portrait) { .acc-wide { display: none; } }
 
-/* the morning, stippled in ink on the cream: a sun up in the corner, soft hills along the foot */
-.day-sun { position: absolute; z-index: 0; right: max(0px, 3vw); top: clamp(60px, 8vw, 140px); width: min(46vw, 640px); max-width: none; height: auto; pointer-events: none; opacity: 0.9; }
+/* the morning: the app's window with the sun in it, behind the phone */
+.day-window { position: absolute; z-index: 0; left: 40%; top: 0; width: min(56%, 300px); aspect-ratio: 30 / 28; transform: rotate(-2.5deg); color: var(--night); pointer-events: none; }
+.day-window svg { position: absolute; }
+.dw-frame { inset: 0; width: 100%; height: 100%; }
+.dw-sun { left: 17%; top: 17%; width: 26%; height: 26%; }
+.dw-rays { left: 11%; top: 11%; width: 38%; height: 38%; opacity: 0.75; }
+.desk .phone { position: relative; z-index: 1; margin-top: 26%; justify-self: start; width: min(84%, 460px); }
+.desk .phone .fill { fill: var(--cream); }
+.old-day-sun { position: absolute; z-index: 0; right: max(0px, 3vw); top: clamp(60px, 8vw, 140px); width: min(46vw, 640px); max-width: none; height: auto; pointer-events: none; opacity: 0.9; }
 .day-art { position: absolute; z-index: 0; left: 0; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; pointer-events: none; opacity: 0.85; }
 .end .foot { position: relative; z-index: 1; }
 @media (max-width: 799px) { .day-sun { width: 70vw; top: 60px; right: -24vw; opacity: 0.4; } }
+
+/* small screens: the night clock would sit on the words, so it stays away */
+@media (max-width: 699px), (orientation: portrait) { .night-clock { display: none; } }
+
+/* small screens: the three plans hang one under another, each on its own string, none cut off */
+@media (max-width: 899px) {
+  .slips .track { flex-direction: column; align-items: center; width: 100%; min-width: 0; gap: 26px; padding: 0 var(--margin) 30px; }
+  .slips .lineart, .slips .peg { display: none; }
+  .slips .track .peg-item { width: min(100%, 340px); padding-top: 38px; }
+  .slips .peg-item::before { content: ""; position: absolute; left: 50%; top: 0; height: 44px; border-left: 2.5px solid currentColor; transform: rotate(3deg); transform-origin: top; }
+  .slips .peg-item:nth-child(2)::before { transform: rotate(-4deg); }
+  .slips .slip { margin-top: 0; }
+  .slips.line-scroll { overflow: visible; cursor: auto; }
+}
+
+/* small phones: room for the words above the picture, and no stars on the name */
+@media (orientation: portrait) and (max-width: 499px) {
+  .hero { min-height: max(100svh, calc(112vw + 330px)); }
+  #hero .acc { display: none; }
+}
+/* scenes that are not pinned read top to bottom: words first, then the picture */
+.talks .scene-copy { order: 0; } .talks .plate { order: 1; } .talks .breath { order: 2; }
+/* one column at the end: the window and the phone stay together in the middle */
+@media (max-width: 799px) { .desk { width: min(100%, 440px); justify-self: center; } }
+
+/* short screens (a phone on its side): the clock would sit on the words too */
+@media (max-height: 560px) { .night-clock { display: none; } }

@@ -71,9 +71,18 @@ function drawChrome() {
   // tape that straddles the picture's edge, solid
   $$(".tape").forEach((s, i) => doodle(s, "tape", { seed: 60 + i, pen: 2.2, fillBody: "tapeBody", aspect: "none" }));
 
-  // curtains from the app's own panel
-  $$(".curtain svg").forEach((s, i) => doodle(s, "curtainPanel", { seed: 70 + i, pen: 3, fillBody: "curtainPanelBody", aspect: "none" }));
+  // the curtain rod: one wobbly pen line with a knob at each end
+  const rod = $(".rod");
+  rod.setAttribute("viewBox", "0 0 400 24");
+  window.Scribble.mount(rod, { d: "M2 13 C60 10 140 15 200 12 C260 9 340 14 398 11 M-6 8 C-10 13 -4 19 2 16 C7 13 4 6 -2 8 M402 7 C397 10 400 18 406 15 C411 12 408 5 402 7", w: 400, h: 24 }, { seed: 71, width: 4, tremor: 0.8, size: [400, 24], aspect: "none", color: "currentColor" });
 
+}
+
+/* the morning window behind the phone at the end */
+function drawDayWindow() {
+  doodle($(".dw-frame"), "window", { seed: 90, pen: 3 });
+  doodle($(".dw-sun"), "weatherSun", { seed: 91, pen: 3, crop: true });
+  doodle($(".dw-rays"), "windowRays", { seed: 92, pen: 2.6 });
 }
 
 /* accents: a few stars and z's drawn on top of the pictures, boiling like the app's */
@@ -117,6 +126,7 @@ function boot() {
     drawChrome();
     drawAccents();
     drawPenline();
+    drawDayWindow();
     setupBelow();
 
     // the call: the handset comes up as you scroll (or you pick it up yourself)

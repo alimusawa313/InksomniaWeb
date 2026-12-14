@@ -58,7 +58,7 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
     .from(".l-far, .l-near", { opacity: 0, duration: 2.4 }, 0.2)
     .from(".hero-text > *, .scroll-hint", { yPercent: 40, opacity: 0, stagger: 0.14, duration: 1.4 }, 1.3);
 
-  const heroLayers = [[".l-window", 0.3, 0.9], [".l-far", 0.2, 0.5], [".hero-title span", 0.12, 0.3], [".l-girl", 0.07, 1.4], [".l-near", -0.06, 2.4]];
+  const heroLayers = [[".l-window", 0.3, 0.9], [".l-far", 0.2, 0.5], [".hero-title span", -0.1, 0.3], [".l-girl", 0.07, 1.4], [".l-near", -0.06, 2.4]];
   gsap.matchMedia().add("all", () => {
     heroLayers.forEach(([sel, speed]) => {
       gsap.fromTo(sel, { y: 0 }, { y: () => innerHeight * speed, ease: "none", immediateRender: false, scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
@@ -115,20 +115,33 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
         .from(".smoke", { opacity: 0, duration: 0.25, ease: "power2.out" }, 0.04)
         .fromTo(".s-far", { y: 120 }, { y: -160, duration: 1 }, 0)
         .fromTo(".s-near", { y: 200 }, { y: -420, duration: 1 }, 0);
+      // words rise one or two at a time into clear sky: beside the picture on wide screens,
+      // one at a time above it on narrow ones. never on top of each other or of the picture.
       const words = $$(".breath li", el);
-      const ts = [0.1, 0.9, 0.4, 0.75, 0.2, 0.6, 0.0, 0.85, 0.3, 0.5];
+      const plate = $(".plate", el), copy = $(".scene-copy", el);
+      const box = (n) => { const s = el.querySelector(".stage").getBoundingClientRect(), r = n.getBoundingClientRect(); return { l: r.left - s.left, t: r.top - s.top, r: r.right - s.left, b: r.bottom - s.top }; };
+      const slotsWide = [0.58, 0.72, 0.86];
+      const gap = wide ? 0.11 : 0.12, life = wide ? 0.2 : 0.11;
       words.forEach((li, i) => {
-        const d = +li.dataset.d || 2;
-        const dur = [0, 0.3, 0.38, 0.46][d];
-        const t0 = 0.2 + (i / words.length) * 0.58;
-        const x = () => {
-          const lo = wide ? W() * 0.42 : 30, hi = W() - li.offsetWidth - (wide ? 170 : 30);
-          return lo + ts[i % ts.length] * Math.max(0, hi - lo);
+        const t0 = 0.18 + i * gap;
+        const place = () => {
+          const p = box(plate), c = box(copy), W = el.querySelector(".stage").clientWidth;
+          if (wide && p.l > W * 0.4) {
+            // the strip between the words of the scene and the picture, under the copy
+            const room = Math.max(0, p.l - 40 - li.offsetWidth - 30);
+            const x = 30 + Math.min(room, [0.02, 0.2, 0.08][i % 3] * W);
+            const y = Math.max(c.b + 100, el.querySelector(".stage").clientHeight * slotsWide[i % 3]);
+            return { x, y };
+          }
+          // narrow: centred in the gap between the words and the picture
+          const x = Math.max(24, (W - li.offsetWidth) / 2);
+          const y = Math.max(c.b + 56, (c.b + p.t) / 2 - li.offsetHeight / 2 + 20);
+          return { x, y };
         };
-        const top = () => (wide ? H() * 0.04 : H() * 0.46);
-        tl.fromTo(li, { x, y: () => H() * 0.98, opacity: 0 }, { x: () => x() + (i % 2 ? 12 : -10) * d, y: top, duration: dur, ease: "none" }, t0)
-          .to(li, { opacity: d === 3 ? 0.7 : 0.96, duration: dur * 0.25, ease: "power1.out" }, t0)
-          .to(li, { opacity: 0, duration: dur * 0.35, ease: "power1.in" }, t0 + dur * 0.65);
+        tl.fromTo(li, { x: () => place().x, y: () => place().y + 50, opacity: 0 },
+          { x: () => place().x + (i % 2 ? 10 : -10), y: () => place().y - 40, duration: life, ease: "none" }, t0)
+          .to(li, { opacity: 1, duration: life * 0.25, ease: "power1.out" }, t0)
+          .to(li, { opacity: 0, duration: life * 0.3, ease: "power1.in" }, t0 + life * 0.7);
       });
     });
 
@@ -158,7 +171,6 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
         sky.style.setProperty("--g3", `${(g1 + 55).toFixed(1)}%`);
         const night = l < 0.62;
         copy.style.color = night ? CREAM : NIGHT;
-        $$(".curtain", el).forEach((c) => { c.style.color = night ? CREAM : NIGHT; });
         morningLate = !night;
         sync();
       };
@@ -166,8 +178,8 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
         .from(".curtain-stage", { y: 100, opacity: 0, duration: 0.22, ease: "power2.out" }, 0.04)
         .to(fx, { lift: 1, duration: 0.5, onUpdate: paint }, 0.12)
         .fromTo(".verse", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.78)
-        .to(".curtain.cl", { scaleX: 0.16, duration: 0.28, ease: "power2.inOut" }, 0.5)
-        .to(".curtain.cr", { scaleX: 0.16, duration: 0.28, ease: "power2.inOut" }, 0.5)
+        .to(".curtain.cl", { scaleX: 0.26, duration: 0.28, ease: "power2.inOut" }, 0.5)
+        .to(".curtain.cr", { scaleX: 0.26, duration: 0.28, ease: "power2.inOut" }, 0.5)
         .fromTo(".cartoon img", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0.5);
       gsap.set(".verse", { opacity: 0 });
       paint();
