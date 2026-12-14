@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="js pg-night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wind-down: slow breathing, rain, crickets and the sea, free</title>
+<meta name="description" content="a free wind-down for nights you can't sleep: a slow drawn breath (in 4, hold, out 6) and three sleep sounds, rain, crickets and the sea, made live in your browser. nothing plays until you tap.">
+<link rel="canonical" href="https://inksomnia.macon.id/wind-down/">
+<meta name="theme-color" content="#1F3FD1">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="inksomnia">
+<meta property="og:title" content="a wind-down for nights you can't sleep">
+<meta property="og:description" content="breathe with a slow drawn shape, and put rain, crickets or the sea under it. free, in your browser, no recordings.">
+<meta property="og:url" content="https://inksomnia.macon.id/wind-down/">
+<meta property="og:image" content="https://inksomnia.macon.id/assets/og-wind-down.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a lopsided hand-drawn loop for slow breathing under a crescent moon, with the words wind-down for nights you can't sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="a wind-down for nights you can't sleep">
+<meta name="twitter:description" content="breathe with a slow drawn shape, and put rain, crickets or the sea under it. free, in your browser, no recordings.">
+<meta name="twitter:image" content="https://inksomnia.macon.id/assets/og-wind-down.png">
+<meta name="twitter:image:alt" content="a lopsided hand-drawn loop for slow breathing under a crescent moon, with the words wind-down for nights you can't sleep">
+<meta name="apple-itunes-app" content="app-id=6839111214">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preload" href="/fonts/gaegu-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/below.css">
+<link rel="stylesheet" href="/css/page.css">
+<!-- TODO(owner): add the provider token from App Store Connect (pt=...) to every apps.apple.com link on this page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "inksomnia",
+      "item": "https://inksomnia.macon.id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "wind-down",
+      "item": "https://inksomnia.macon.id/wind-down/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="logo" href="/" aria-label="inksomnia, back to the home page"><svg class="logo-moon" aria-hidden="true" focusable="false"></svg><span>inksomnia</span></a>
+  <a class="tag" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8" aria-label="get inksomnia on the app store"><svg class="tag-string" aria-hidden="true" focusable="false"></svg><span class="tag-body"><span class="tag-hole" aria-hidden="true"></span>get it</span></a>
+</header>
+
+<canvas class="wd-sky" id="wd-sky" aria-hidden="true"></canvas>
+<main id="main">
+
+  <section class="wd night" aria-labelledby="top-t">
+    <div class="page">
+      <p class="kicker">wind-down</p>
+      <h1 id="top-t">for nights you can't sleep.</h1>
+      <p class="lede">breathe with the shape: in for 4, hold for 2, out for 6. then, if you like, put a sound under it.</p>
+      <div class="wd-grid">
+        <div class="breath">
+          <div class="breath-box">
+            <svg class="breath-guide" id="breath-guide" aria-hidden="true" focusable="false"></svg>
+            <svg class="breath-art" id="breath-art" aria-hidden="true" focusable="false"></svg>
+            <p class="breath-say bare"><b id="breath-word">breathe in</b><span id="breath-count">1 of 4</span></p>
+          </div>
+          <div class="breath-ctl"><button class="pause" id="breath-toggle" type="button" aria-pressed="false">pause the breathing</button></div>
+        </div>
+        <div class="sounds">
+          <h2>and a sound.</h2>
+          <p class="lede">made live in your browser, no recordings. turn your volume down first, then tap one.</p>
+          <div class="sound-row" role="group" aria-label="sleep sounds">
+            <button class="snd" type="button" data-sound="rain" aria-pressed="false"><svg class="snd-art" data-doodle="rainDrop" data-crop="1" aria-hidden="true" focusable="false"></svg><span>rain</span></button>
+            <button class="snd" type="button" data-sound="crickets" aria-pressed="false"><svg class="snd-art" data-doodle="cricket" data-crop="1" aria-hidden="true" focusable="false"></svg><span>crickets</span></button>
+            <button class="snd" type="button" data-sound="sea" aria-pressed="false"><svg class="snd-art" data-doodle="seaWaves" data-crop="1" aria-hidden="true" focusable="false"></svg><span>the sea</span></button>
+          </div>
+          <p class="sound-note" id="sound-note" role="status">tap one to start. nothing plays until you do.</p>
+        </div>
+      </div>
+    </div>
+    <img class="wd-ground" src="/assets/art/dunes-near.webp" width="1800" height="520" alt="" loading="lazy" decoding="async">
+  </section>
+
+  <div class="day-rest cream">
+  <section class="block sec soft-link" id="ready" aria-labelledby="ready-t">
+    <div class="page">
+      <p class="kicker">when you're ready</p>
+      <h2 id="ready-t">it can call you.</h2>
+      <p class="big-p">inksomnia phones you at night. you talk about your day, and by morning it has drawn it. a journal with company, not therapy.</p>
+      <div class="badge-row"><a class="store-badge" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8"><img src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a></div>
+      <p class="fine">this page is a gentle thing to do before sleep. it isn't a treatment. the sounds are made on your device, and fade out on their own after 45 minutes.</p>
+    </div>
+  </section>
+
+  <section class="block sec cream slips-wrap" id="plus" aria-labelledby="plus-t">
+    <div class="page">
+      <p class="kicker">and, if you want more, plus</p>
+      <h2 id="plus-t">try plus free.</h2>
+      <p class="big-p">2 weeks free on the yearly plan, 1 week on the monthly. without plus you get 3 calls a week.</p>
+    </div>
+    <div class="line-scroll slips" id="priceline" tabindex="0" role="group" aria-label="three plus plans on a washing line. drag, swipe or use the arrow keys to slide the line.">
+      <ul class="track">
+        <li class="peg-item"><a class="slip" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8"><h3>weekly</h3><span class="price">$2.99</span><span class="per">a week</span></a></li>
+        <li class="peg-item"><a class="slip" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8"><h3>monthly</h3><span class="price">$8.99</span><span class="per">a month</span><span class="trial">1 week free</span></a></li>
+        <li class="peg-item"><a class="slip slip-year" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8"><h3>yearly</h3><span class="price"><span class="circled">$69.99</span></span><span class="per">a year. about $5.83 a month</span><span class="trial">2 weeks free</span></a>
+          <p class="note year-note"><svg class="note-arrow" aria-hidden="true" focusable="false"></svg><span>this one. 2 weeks free first.</span></p></li>
+      </ul>
+    </div>
+    <div class="page slips-foot">
+      <p class="fine">plus is weekly, monthly or yearly, renews until you cancel in your apple account settings, and is paid through apple.</p>
+      <div class="badge-row"><a class="store-badge" href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8"><img src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a></div>
+    </div>
+  </section>
+
+  </div>
+</main>
+  <footer class="foot" id="foot">
+    <div class="foot-hills" aria-hidden="true"><img class="day-art" src="/assets/art/day-hills.webp" width="1600" height="330" alt="" loading="lazy" decoding="async"></div>
+    <div class="page">
+      <nav aria-label="the site">
+        <a href="/">home</a>
+        <a href="/pricing/">pricing</a>
+        <a href="/faq/">faq</a>
+        <a href="/about/">about</a>
+        <a href="/wind-down/" aria-current="page">wind-down</a>
+      </nav>
+      <nav aria-label="the small print">
+        <a href="https://nightline-prod.up.railway.app/terms">terms</a>
+        <a href="https://nightline-prod.up.railway.app/privacy">privacy</a>
+        <a href="https://nightline-prod.up.railway.app/support">help</a>
+        <a href="https://apps.apple.com/app/id6839111214?ct=web-wind-down&amp;mt=8">app store</a>
+      </nav>
+      <p class="copy">inksomnia, 2026. come back tonight.</p>
+    </div>
+  </footer>
+
+<noscript><p class="noscript">the hand-drawn parts of this page use a little javascript. everything it says is written here without it.</p></noscript>
+<script src="/js/doodles.js" defer></script>
+<script src="/js/vendor/scribble.js" defer></script>
+<script type="module" src="/js/page.js"></script>
+<script type="module" src="/js/winddown.js"></script>
+</body>
+</html>
