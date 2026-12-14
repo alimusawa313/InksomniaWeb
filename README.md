@@ -69,7 +69,8 @@ No tooling required, serve the folder:
 python3 -m http.server 8080   # then http://localhost:8080
 ```
 
-The inner pages are generated: edit `tools/build-pages.mjs` (or `tools/faq-data.mjs` for the faq),
+The inner pages are generated: edit `tools/build-pages.mjs` (or `tools/faq-data.mjs` for the faq,
+`tools/alt-data.mjs` for the alternative pages),
 run `node tools/build-pages.mjs`, and commit the html it writes. The home page is hand-made.
 Every App Store link is `?ct=web-<page>&mt=8`; the owner still has to add `pt=` (see
 `research/W2-search-console.md`).
@@ -85,7 +86,8 @@ Deploys are a push to `main` (GitHub Pages). The DNS record is
 - **W2** (done) pricing, FAQ, about and the wind-down page, plus what every page gets:
   the App Store tag, pricing slips, a preview image per page, structured data,
   sitemap, Search Console, and per-page App Store campaign links.
-- **W3** the three "alternative" pages (Rosebud, Day One, Reflection).
+- **W3** (done) the three "alternative" pages (Rosebud, Day One, Reflection), written from
+  `tools/alt-data.mjs`; every fact about another app is in `research/W3-sources.md` with its address.
 - **W4** the question pages.
 - **W5** the outreach list for "best apps" articles.
 
