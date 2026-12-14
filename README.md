@@ -90,6 +90,6 @@ Deploys are a push to `main` (GitHub Pages). The DNS record is
   `tools/alt-data.mjs`; every fact about another app is in `research/W3-sources.md` with its address.
 - **W4** (done) six question pages and an index at `/questions/`, written from `tools/q-data.mjs`; every health
   claim is in `research/W4-sources.md` with its address and what the source said.
-- **W5** the outreach list for "best apps" articles.
+- **W5** (done) `research/W5-outreach.md`: "best apps" articles, directories, communities, two pitch templates and a do-first list. Research only; nothing was sent.
 
 DNS stays with the owner at the very end.
