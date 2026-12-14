@@ -48,6 +48,8 @@ function drawBoxes() {
   $$(".plan").forEach((el, i) => outline(el, { seed: 300 + i, amp: 0.05, corner: 0.14, pen: 3.4 }));
   $$(".q").forEach((el, i) => outline(el, { seed: 320 + i, amp: 0.07, corner: 0.34, pen: 3 }));
   $$(".vs-cell.us").forEach((el, i) => outline(el, { seed: 340 + i, amp: 0.05, corner: 0.14, pen: 3 }));
+  $$(".nt").forEach((el, i) => outline(el, { seed: 380 + i, amp: 0.06, corner: 0.2, pen: 2.8 }));
+  $$(".sheet .paper").forEach((el, i) => outline(el, { seed: 400 + i, amp: 0.04, corner: 0.1, pen: 3 }));
   $$(".vs-rule").forEach((s, i) => doodle(s, "underline", { seed: 360 + i, pen: 2.4, aspect: "none" }));
   $$(".taped .tape").forEach((s, i) => doodle(s, "tape", { seed: 60 + i, pen: 2.2, fillBody: "tapeBody", aspect: "none" }));
   $$(".plan .tape").forEach((s, i) => doodle(s, "tape", { seed: 66 + i, pen: 2.2, fillBody: "tapeBody", aspect: "none" }));

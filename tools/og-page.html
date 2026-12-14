@@ -22,12 +22,20 @@ const P = {
   "alt-rosebud": { t: "rosebud alternative", s: "an honest side by side. this one phones you.", art: "comic-duo.webp", css: "right:30px;top:-30px;width:470px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)", small: 1 },
   "alt-day-one": { t: "day one alternative", s: "an honest side by side. this one phones you.", art: "classic-ink.webp", css: "right:-30px;top:90px;width:520px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)", small: 1 },
   "alt-reflection": { t: "reflection alternative", s: "an honest side by side. this one phones you.", art: "girl.webp", css: "right:-70px;top:130px;width:560px", small: 1 },
+  "q-what-to-do-when-you-cant-sleep": { t: "what to do when you can't sleep", s: "get up after about 20 minutes. do something calm. try again.", art: "window-moon.webp", css: "right:-30px;top:110px;width:560px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)", q: 1 },
+  "q-what-to-write-in-a-journal-before-bed": { t: "what to write in a journal before bed", s: "tomorrow's list, one good thing, one worry. five minutes.", art: "kitchen.webp", css: "right:10px;top:40px;width:400px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)", q: 1 },
+  "q-how-to-journal-if-you-hate-writing": { t: "how to journal if you hate writing", s: "one line. a list. a voice note. no blank page.", art: "comic-duo.webp", css: "right:10px;top:40px;width:400px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)", q: 1 },
+  "q-what-is-voice-journaling": { t: "what is voice journaling?", s: "a journal you talk. how it works, and how to start.", art: "girl.webp", css: "right:-20px;top:120px;width:560px", q: 1 },
+  "q-is-journaling-before-bed-good-for-you": { t: "is journaling before bed good for you?", s: "what the research says, and what it can't tell us.", art: "classic-ink.webp", css: "right:-30px;top:110px;width:560px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)", q: 1 },
+  "q-how-to-remember-your-days": { t: "how to remember your days", s: "one small thing a day, and a look back on sundays.", art: "lamp-wall.webp", css: "right:-30px;top:110px;width:560px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)", q: 1 },
+  questions: { t: "questions", s: "plain answers about sleep, journaling and remembering your days.", art: "window-moon.webp", css: "right:-30px;top:70px;width:700px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)" },
 };
 const page = new URLSearchParams(location.search).get("page") || "pricing", d = P[page];
 t.textContent = d.t; s.textContent = d.s; if (d.pr) pr.innerHTML = d.pr;
+if (d.q) { const e = document.getElementById("t"), w = document.createElement("div"); w.style.cssText = "position:absolute;left:60px;top:105px;width:640px"; document.body.appendChild(w); w.append(e, s); e.style.cssText = "position:static;margin:0;font-size:92px;line-height:0.95;max-width:640px"; s.style.cssText = "position:static;margin:34px 0 0;font-size:44px;line-height:1.05;max-width:560px"; }
 if (d.small) { const e = document.getElementById("t"); e.style.fontSize = "112px"; e.style.maxWidth = "640px"; e.style.top = "112px"; s.style.top = "360px"; s.style.maxWidth = "560px"; }
 if (page === "wind-down") document.getElementById("t").style.fontSize = "170px";
 const img = new Image(); img.className = "art"; img.src = "../assets/art/" + d.art; img.style.cssText = d.css;
-document.body.insertBefore(img, document.getElementById("t"));
+document.body.prepend(img);
 </script>
 </body></html>

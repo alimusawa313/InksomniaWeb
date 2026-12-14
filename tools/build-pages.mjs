@@ -1,4 +1,4 @@
-// Writes the inner pages (pricing, faq, about, wind-down and the three "alternative" pages) as plain static HTML, so the head,
+// Writes the inner pages (pricing, faq, about, wind-down, the three "alternative" pages and the question pages) as plain static HTML, so the head,
 // the header, the price slips and the footer are the same on all of them.
 // The home page (index.html) is hand-made and is not touched by this.
 //   node tools/build-pages.mjs
@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FAQ } from "./faq-data.mjs";
 import { ALT, US } from "./alt-data.mjs";
+import { QUESTIONS } from "./q-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://inksomnia.macon.id";
@@ -40,12 +41,13 @@ const softwareApp = (url, image, description) => ({
   image,
   offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "USD", url: STORE })),
 });
-const breadcrumb = (name, path) => ({
+const breadcrumb = (name, path, middle = null) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "inksomnia", item: `${SITE}/` },
-    { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` },
+    ...(middle ? [{ "@type": "ListItem", position: 2, name: middle.name, item: `${SITE}${middle.path}` }] : []),
+    { "@type": "ListItem", position: middle ? 3 : 2, name, item: `${SITE}${path}` },
   ],
 });
 const faqPage = (list = FAQ) => ({
@@ -136,6 +138,7 @@ const footer = (page) => `  <footer class="foot" id="foot">
         <a href="/"${page === "home" ? ' aria-current="page"' : ""}>home</a>
         <a href="/pricing/"${page === "pricing" ? ' aria-current="page"' : ""}>pricing</a>
         <a href="/faq/"${page === "faq" ? ' aria-current="page"' : ""}>faq</a>
+        <a href="/questions/"${page === "questions" ? ' aria-current="page"' : ""}>questions</a>
         <a href="/about/"${page === "about" ? ' aria-current="page"' : ""}>about</a>
         <a href="/wind-down/"${page === "wind-down" ? ' aria-current="page"' : ""}>wind-down</a>
       </nav>
@@ -436,6 +439,21 @@ ${footer(page)}
 ` + tail(["/js/page.js", "/js/winddown.js"]);
 };
 
+/** The visible faq list (the same questions go into the page's FAQPage JSON-LD). */
+const faqBlock = (list) => list.map((q, i) => `        <div class="q"><details${i === 0 ? " open" : ""}>
+          <summary><svg class="mark" data-doodle="arrowRight" aria-hidden="true" focusable="false"></svg><span>${esc(q.q)}</span></summary>
+          <div class="a">${q.a.map((p) => `<p>${linked(p)}</p>`).join("")}</div>
+        </details></div>`).join("\n");
+
+/** The picture beside a page heading: taped, or a cut-out with no frame. */
+const artFigure = (art) => art.tape
+  ? `<figure class="taped ${art.tilt}${art.h > art.w ? " portrait" : ""}">
+        <svg class="tape tape-a" aria-hidden="true" focusable="false"></svg>
+        <svg class="tape tape-b" aria-hidden="true" focusable="false"></svg>
+        <div class="pic"><img src="/assets/art/${art.src}" width="${art.w}" height="${art.h}" loading="lazy" decoding="async" alt="${esc(art.alt)}"></div>${art.caption ? `\n        <figcaption>${art.caption}</figcaption>` : ""}
+      </figure>`
+  : `<figure class="cutout ${art.tilt}"><img src="/assets/art/${art.src}" width="${art.w}" height="${art.h}" loading="lazy" decoding="async" alt="${esc(art.alt)}"></figure>`;
+
 /** One "alternative" page: who the other app suits, a side by side, when each one wins, a short FAQ. */
 const alternative = (a) => {
   const page = a.page;
@@ -452,19 +470,9 @@ const alternative = (a) => {
           <div class="vs-cell us"><p class="who">inksomnia</p><p>${linked(us)}</p></div>
           <svg class="vs-rule" aria-hidden="true" focusable="false"></svg>
         </div>`;
-  const qs = a.faq.map((q, i) => `        <div class="q"><details${i === 0 ? " open" : ""}>
-          <summary><svg class="mark" data-doodle="arrowRight" aria-hidden="true" focusable="false"></svg><span>${esc(q.q)}</span></summary>
-          <div class="a">${q.a.map((p) => `<p>${linked(p)}</p>`).join("")}</div>
-        </details></div>`).join("\n");
+  const qs = faqBlock(a.faq);
   const others = Object.values(ALT).filter((o) => o !== a);
-  const art = a.art.tape
-    ? `<figure class="taped ${a.art.tilt}${a.art.h > a.art.w ? " portrait" : ""}">
-        <svg class="tape tape-a" aria-hidden="true" focusable="false"></svg>
-        <svg class="tape tape-b" aria-hidden="true" focusable="false"></svg>
-        <div class="pic"><img src="/assets/art/${a.art.src}" width="${a.art.w}" height="${a.art.h}" loading="lazy" decoding="async" alt="${esc(a.art.alt)}"></div>
-        <figcaption>${a.art.caption}</figcaption>
-      </figure>`
-    : `<figure class="cutout ${a.art.tilt}"><img src="/assets/art/${a.art.src}" width="${a.art.w}" height="${a.art.h}" loading="lazy" decoding="async" alt="${esc(a.art.alt)}"></figure>`;
+  const art = artFigure(a.art);
   return head({
     slug: page, path: a.path,
     title: a.title,
@@ -548,9 +556,183 @@ ${footer(page)}
 ` + tail(["/js/page.js"]);
 };
 
+/* ---------- the question pages: /questions/ and one page for each question ---------- */
+
+const TODAY = "2026-12-14";
+/** Text with [links] and a little <strong>/<em> markup. */
+const rich = (s) => linked(s).replace(/&lt;(\/?(?:strong|em))&gt;/g, "<$1>");
+const mark = (name, cls = "") => `<svg class="mark ${cls}" data-doodle="${name}" data-crop="1" aria-hidden="true" focusable="false"></svg>`;
+const bullet = (name, text) => `<li>${mark(name, name)}<span>${text}</span></li>`;
+
+/** One block of a question page's body. Each kind is a different look: a list, steps, notes, a sheet, a flow, two boxes, cards. */
+const block = (b) => {
+  if (b.p) return `      <p>${rich(b.p)}</p>`;
+  if (b.ul) return `      <ul class="not-list">\n${b.ul.map((t) => `        ${bullet("tick", rich(t))}`).join("\n")}\n      </ul>`;
+  if (b.ol) return `      <ol class="q-steps">\n${b.ol.map((t) => `        <li>${rich(t)}</li>`).join("\n")}\n      </ol>`;
+  if (b.steps) return `      <ol class="big-steps">\n${b.steps.map((t) => `        <li><p>${rich(t)}</p></li>`).join("\n")}\n      </ol>`;
+  if (b.notes) return `      <ul class="note-grid">\n${b.notes.map((t) => `        <li class="nt">${esc(t)}</li>`).join("\n")}\n      </ul>`;
+  if (b.sheet) return `      <div class="taped sheet tilt-l">
+        <svg class="tape tape-a" aria-hidden="true" focusable="false"></svg>
+        <svg class="tape tape-b" aria-hidden="true" focusable="false"></svg>
+        <div class="paper">\n${b.sheet.map((t) => `          <p>${esc(t)}<svg class="vs-rule" aria-hidden="true" focusable="false"></svg></p>`).join("\n")}\n        </div>
+      </div>`;
+  if (b.flow) {
+    const dots = ["moonSmall", "telephoneHandset", "speaker", "star"];
+    return `      <div class="night-line">
+        <svg class="nl-rule" aria-hidden="true" focusable="false"></svg>
+        <ol>\n${b.flow.map(([step, name, text], i) => `          <li><svg class="nl-dot" data-doodle="${dots[i % dots.length]}" data-crop="1" aria-hidden="true" focusable="false"></svg><span class="nl-time">${step}: ${esc(name)}</span><p>${rich(text)}</p></li>`).join("\n")}\n        </ol>
+      </div>`;
+  }
+  if (b.pair) {
+    const box = (cls, d, name) => `        <div class="plan ${cls}">${cls === "plus" ? '\n          <svg class="tape" aria-hidden="true" focusable="false"></svg>' : ""}
+          <h3>${esc(d.title)}</h3>
+          <ul>\n${d.items.map((t) => `            ${bullet(name, rich(t))}`).join("\n")}\n          </ul>
+        </div>`;
+    return `      <div class="plans">\n${box("free", b.pair.found, "tick")}\n${box("plus", b.pair.unknown, "arrowRight")}\n      </div>`;
+  }
+  if (b.cards) return `      <div class="q-cards">\n${b.cards.map(([doodle, title, text]) => `        <div class="plan q-card">${mark(doodle, "q-card-art")}<h3>${esc(title)}</h3><p>${rich(text)}</p></div>`).join("\n")}\n      </div>`;
+  throw new Error("unknown block");
+};
+
+const section = (sec) => `  <section class="block sec${sec.night ? " night band" : ""}" id="${sec.id}" aria-labelledby="${sec.id}-t">
+    <div class="page">
+      <p class="kicker">${esc(sec.kicker)}</p>
+      <h2 id="${sec.id}-t">${esc(sec.h2)}</h2>
+${sec.blocks.map(block).join("\n")}
+    </div>
+  </section>
+`;
+
+const articleLd = (q, path) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: q.title,
+  description: q.description,
+  datePublished: TODAY,
+  dateModified: TODAY,
+  inLanguage: "en",
+  mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}${path}` },
+  image: [`${SITE}/assets/og-q-${q.slug}.png`],
+  author: { "@type": "Organization", name: "inksomnia", url: `${SITE}/` },
+  publisher: { "@type": "Organization", name: "inksomnia", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
+});
+
+const questionPage = (q) => {
+  const page = `q-${q.slug}`;
+  const path = `/${q.slug}/`;
+  const related = q.more.map((slug) => QUESTIONS.find((o) => o.slug === slug));
+  const schemas = [articleLd(q, path), breadcrumb(q.h1, path, { name: "questions", path: "/questions/" })];
+  if (q.faq) schemas.push(faqPage(q.faq));
+  return head({
+    slug: page, path,
+    title: q.title,
+    description: q.description,
+    ogTitle: q.title,
+    ogDescription: q.description,
+    alt: q.ogAlt,
+    schemas,
+  }) + `<body>
+${header(page)}
+<main id="main">
+
+  <section class="block sec pg-head" aria-labelledby="top-t">
+    <div class="page two">
+      <div>
+        <p class="kicker">a question</p>
+        <h1 id="top-t">${esc(q.h1)}</h1>
+        <div class="lede answer">${q.answer.map((p) => `<p>${rich(p)}</p>`).join("")}</div>
+      </div>
+      ${artFigure(q.art)}
+    </div>
+  </section>
+
+${q.sections.map(section).join("\n")}
+${q.faq ? `  <section class="block sec" id="questions" aria-labelledby="questions-t">
+    <div class="page">
+      <p class="kicker">quick answers</p>
+      <h2 id="questions-t">a few more questions.</h2>
+      <div class="qs">
+${faqBlock(q.faq)}
+      </div>
+    </div>
+  </section>
+` : ""}
+  <section class="block sec" id="sources" aria-labelledby="sources-t">
+    <div class="page">
+      <p class="kicker">where this comes from</p>
+      <h2 id="sources-t">sources.</h2>
+      <p class="fine">every health claim on this page is from these pages, read on 14 december 2026. this is general information, not medical advice. if you're worried about your health, talk to a doctor.</p>
+      <ul class="src-list">
+${q.sources.map(([name, url]) => `        <li><a href="${url}">${esc(name)}</a></li>`).join("\n")}
+      </ul>
+      <p class="links-row">${related.map((o) => `<a href="/${o.slug}/">${esc(o.h1)}</a>`).join(" ")}<a href="/questions/">all the questions</a></p>
+    </div>
+  </section>
+
+  <section class="block sec" id="call" aria-labelledby="call-t">
+    <div class="page">
+      <p class="kicker">only if you like</p>
+      <h2 id="call-t">or let it call you.</h2>
+      <div class="plan plus pick-us">
+        <svg class="tape" aria-hidden="true" focusable="false"></svg>
+        <p>${rich(q.call)}</p>
+      </div>
+    </div>
+  </section>
+
+${slips(page, { kicker: "if the call sounds right", heading: "ring ring, tonight.", lead: "free to download, with 3 calls a week. if you want more, plus has a free week or two." })}</main>
+${footer(page)}
+` + tail(["/js/page.js"]);
+};
+
+const questionsIndex = () => {
+  const page = "questions";
+  const description = "short, plain answers to six questions about sleep, journaling and remembering your days: what to do when you can't sleep, what to write before bed, how to journal if you hate writing, voice journaling and more.";
+  const doodles = ["moonSmall", "noteSlip", "inkBottle", "speaker", "zzz", "star"];
+  const cards = QUESTIONS.map((q, i) => `        <a class="plan q-link" href="/${q.slug}/">${mark(doodles[i], "q-card-art")}<h2>${esc(q.h1)}</h2><p>${esc(plain(q.answer[0]).replace(/\s*\((the NHS|the Sleep Foundation)[^)]*\)/g, ""))}</p><span class="q-go">read the answer</span></a>`).join("\n");
+  const itemList = { "@context": "https://schema.org", "@type": "CollectionPage", name: "questions", url: `${SITE}/questions/`, description,
+    mainEntity: { "@type": "ItemList", itemListElement: QUESTIONS.map((q, i) => ({ "@type": "ListItem", position: i + 1, name: q.h1, url: `${SITE}/${q.slug}/` })) } };
+  return head({
+    slug: page, path: "/questions/",
+    title: "questions: sleep, journaling and remembering your days",
+    description,
+    ogTitle: "questions about sleep, journaling and remembering your days",
+    ogDescription: "short, plain answers: what to do when you can't sleep, what to write before bed, voice journaling and more.",
+    alt: "a full moon in a window with the curtain drawn back, in ink-blue dots, with the word questions",
+    schemas: [itemList, breadcrumb("questions", "/questions/")],
+  }) + `<body>
+${header(page)}
+<main id="main">
+
+  <section class="block sec pg-head" aria-labelledby="top-t">
+    <div class="page two text-wide">
+      <div>
+        <p class="kicker">questions</p>
+        <h1 id="top-t">questions, answered plainly.</h1>
+        <p class="lede">six questions people ask about sleep, journaling and remembering their days. each page starts with the short answer, then the detail, and says where it comes from.</p>
+      </div>
+      <svg class="hero-doodle" data-doodle="heroMoon" data-pen="3.2" aria-hidden="true" focusable="false"></svg>
+    </div>
+  </section>
+
+  <section class="block sec" id="list" aria-label="the questions">
+    <div class="page">
+      <div class="q-links">
+${cards}
+      </div>
+    </div>
+  </section>
+
+${slips(page, { kicker: "and, if you'd like company at night", heading: "it can call you.", lead: "inksomnia is an iPhone journal that phones you at night. free to download, with 3 calls a week. it's a journal with company, not therapy." })}</main>
+${footer(page)}
+` + tail(["/js/page.js"]);
+};
+
 const pages = {
   pricing: pricing(), faq: faq(), about: about(), "wind-down": windDown(),
   ...Object.fromEntries(Object.values(ALT).map((a) => [a.path.replace(/\//g, ""), alternative(a)])),
+  questions: questionsIndex(),
+  ...Object.fromEntries(QUESTIONS.map((q) => [q.slug, questionPage(q)])),
 };
 for (const [slug, html] of Object.entries(pages)) {
   mkdirSync(join(ROOT, slug), { recursive: true });
