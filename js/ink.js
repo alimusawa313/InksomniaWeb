@@ -3,6 +3,9 @@
 // Nothing here makes a perfect shape: every outline is a lopsided path through jittered points.
 
 const NS = "http://www.w3.org/2000/svg";
+/** How long a size must hold still before a pen outline is redrawn for it. */
+const RESIZE_SETTLE_MS = 180;
+
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Seeded random, so a shape looks the same on every visit. */
@@ -119,8 +122,8 @@ export function outline(el, { seed = 1, pen = 2.6, fill = true, stroke = true, k
     if (!w || !h || (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 2)) return;
     lastW = w; lastH = h;
     svg.replaceChildren();
-    svg.setAttribute("width", w);
-    svg.setAttribute("height", h);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("preserveAspectRatio", "none");
     const shape = kind === "ring" ? ring(w, h, seed) : lump(w, h, seed, { amp, corner, cut });
     if (fill) {
       const p = document.createElementNS(NS, "path");
@@ -130,9 +133,14 @@ export function outline(el, { seed = 1, pen = 2.6, fill = true, stroke = true, k
     }
     clip.forEach((c) => { c.style.clipPath = `path("${shape.closed}")`; });
     if (stroke) window.Scribble.mount(svg, { d: shape.open, w, h }, { seed, width: pen, tremor: 0.8, size: [w, h], aspect: "none", color: "currentColor" });
+    // the svg fills the element, so while a window is being resized the old outline just
+    // stretches; the pen keeps its width
+    svg.querySelectorAll("path").forEach((pth) => pth.setAttribute("vector-effect", "non-scaling-stroke"));
   };
   draw();
-  new ResizeObserver(draw).observe(el);
+  // redrawn once the size stops changing: redrawing on every frame of a resize is what stuttered
+  let timer = 0;
+  new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(draw, RESIZE_SETTLE_MS); }).observe(el);
   return draw;
 }
 

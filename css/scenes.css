@@ -39,11 +39,16 @@ main { position: relative; z-index: 2; }
 .tag-body { position: relative; display: block; white-space: nowrap; min-width: 92px; min-height: 48px; padding: 12px 22px 8px; font: 700 clamp(26px, 2vw, 30px)/1.1 var(--font); text-align: center; color: var(--night); }
 .tag-body .fill { fill: var(--cream); }
 .tag-body .scribble-hand path, .tag-body .scribble-hand { color: var(--cream); }
+/* the punched hole the string is tied through: the page shows through it */
+.tag-hole { position: absolute; left: 50%; top: 4px; width: 11px; height: 9px; margin-left: -6px; background: var(--night); border-radius: 55% 45% 50% 42% / 50% 58% 42% 50%; transform: rotate(-8deg); transition: background 0.5s ease; }
+.tag-string { z-index: 1; }
 html.on-cream .chrome { color: var(--night); }
 .chrome::before { content: ""; position: absolute; inset: 0 0 -34px 0; z-index: -1; background: linear-gradient(rgba(31, 63, 209, 1) 55%, rgba(31, 63, 209, 0)); pointer-events: none; transition: background 0.5s ease; }
 html.on-cream .chrome::before { background: linear-gradient(rgba(251, 251, 248, 1) 55%, rgba(251, 251, 248, 0)); }
 html.on-cream .tag-body { color: var(--cream); }
 html.on-cream .tag-body .fill { fill: var(--night); }
+html.on-cream .tag-body .scribble-hand path, html.on-cream .tag-body .scribble-hand { color: var(--night); }
+html.on-cream .tag-hole { background: var(--cream); }
 @keyframes tag-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
 
 /* ---------- the clock of the night: a moon that slides down a line and says what time it is ---------- */
@@ -269,8 +274,13 @@ html.calm .morning .scene-copy, html.calm .morning .curtain { color: var(--night
 .desk .phone { position: relative; z-index: 1; margin-top: 26%; justify-self: start; width: min(84%, 460px); }
 .desk .phone .fill { fill: var(--cream); }
 .old-day-sun { position: absolute; z-index: 0; right: max(0px, 3vw); top: clamp(60px, 8vw, 140px); width: min(46vw, 640px); max-width: none; height: auto; pointer-events: none; opacity: 0.9; }
-.day-art { position: absolute; z-index: 0; left: 0; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; pointer-events: none; opacity: 0.85; }
-.end .foot { position: relative; z-index: 1; }
+/* the end: the morning hills roll down into a band of ink, and the footer sits on the ink,
+   never on the dots */
+.end .foot { position: relative; z-index: 1; margin-top: clamp(120px, 16vw, 260px); background: var(--night); color: var(--cream); }
+.foot-hills { position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: clamp(120px, 16vw, 260px); overflow: hidden; pointer-events: none; }
+.foot-hills .day-art { position: absolute; left: 0; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; }
+.foot-hills::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(rgba(31, 63, 209, 0), var(--night)); }
+.end .foot a { color: var(--cream); }
 @media (max-width: 799px) { .day-sun { width: 70vw; top: 60px; right: -24vw; opacity: 0.4; } }
 
 /* small screens: the night clock would sit on the words, so it stays away */

@@ -23,7 +23,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* anything drawn: an svg tucked behind a thing's content */
 svg { overflow: visible; }
-.ink-shape { position: absolute; left: 0; top: 0; pointer-events: none; z-index: -1; color: var(--ink); }
+.ink-shape { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; color: var(--ink); }
 .ink-shape .fill { fill: var(--paper); stroke: none; }
 .inked { position: relative; isolation: isolate; }
 .ink-svg { display: block; color: var(--ink); }

@@ -31,8 +31,8 @@ function drawChrome() {
   const marks = snd.querySelector(".sound-marks");
   Object.assign(marks.style, { position: "absolute", right: "2px", top: "12px", width: "12px", height: "24px", opacity: "0" });
 
-  // the tag: a lumpy luggage tag with the hole cut out, hanging on a string
-  outline($(".tag-body"), { seed: 7, cut: true, amp: 0.1, corner: 0.34, pen: 3 });
+  // the tag: a luggage tag with a punched hole, hanging on a string tied through it
+  outline($(".tag-body"), { seed: 7, amp: 0.06, corner: 0.3, pen: 3 });
   const str = $(".tag-string");
   str.setAttribute("viewBox", "0 0 12 40");
   window.Scribble.mount(str, { d: "M6 -2 C2 8 10 16 5 25 C3 31 8 35 6 42", w: 12, h: 40 }, { seed: 6, width: 3, tremor: 0.5, size: [12, 40], aspect: "none", color: "currentColor" });

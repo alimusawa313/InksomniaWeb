@@ -39,7 +39,8 @@ export function startStars(canvas, { still = false } = {}) {
     if (!still) raf = requestAnimationFrame(frame);
   }
   size();
-  window.addEventListener("resize", () => { size(); if (still) frame(0); });
+  let sizing = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => { size(); if (still) frame(0); }); });
   window.addEventListener("scroll", () => { scrollY = window.scrollY; if (still) frame(0); }, { passive: true });
   document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden && !still) raf = requestAnimationFrame(frame); });
   raf = requestAnimationFrame(frame);
