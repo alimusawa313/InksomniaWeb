@@ -1,0 +1,263 @@
+/* ---------- the night: full-bleed ink-blue scenes, one big stippled picture each ----------
+   Written so that everything is readable and in order with no script and no motion.
+   The scripted page adds: pinned scenes (sticky stages), parallax, rising words, a drawing that fills in. */
+:root { --margin: 30px; --night: #1F3FD1; --night-deep: #0C1B78; --night-soft: #6B86F0; --cream: #FBFBF8; --star: #FFE89A; --head-h: 76px; }
+@media (max-width: 899px) { :root { --head-h: 88px; } }
+@media (max-width: 340px) { :root { --margin: 20px; } }
+
+html { background: var(--night); scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { background: transparent; color: var(--cream); --ink: var(--cream); --paper: var(--night); position: relative; overflow-x: clip; }
+.night { --ink: var(--cream); --paper: var(--night); color: var(--ink); }
+.cream { --ink: var(--night); --paper: var(--cream); color: var(--ink); background: var(--cream); }
+main { position: relative; z-index: 2; }
+
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.grain {
+  position: fixed; inset: -64px; z-index: 90; pointer-events: none; opacity: 0.2; mix-blend-mode: soft-light;
+  background: url("../assets/art/grain.webp") 0 0 / 256px 256px; animation: grain 0.8s steps(1, end) infinite;
+}
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-40px, 22px); } 40% { transform: translate(28px, -36px); } 60% { transform: translate(-18px, -44px); } 80% { transform: translate(44px, 30px); } }
+@media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+
+/* ---------- the header: a name, a speaker, and a tag hanging on a string ---------- */
+.chrome { position: fixed; z-index: 40; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(14px + env(safe-area-inset-top)) var(--margin) 0; pointer-events: none; color: var(--cream); transition: color 0.5s ease; }
+.chrome > *, .chrome-right > * { pointer-events: auto; }
+.chrome-right { display: flex; align-items: flex-start; gap: clamp(8px, 2vw, 22px); }
+.logo { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 10px 4px 0; text-decoration: none; font: 700 clamp(26px, 2.2vw, 40px)/1 var(--font); color: inherit; }
+.logo-moon { width: 40px; height: 34px; flex: none; }
+@media (max-width: 400px) { .logo { font-size: 22px; gap: 5px; } .logo-moon { width: 30px; height: 26px; } .sound { width: 44px; } .tag-body { min-width: 74px; padding: 12px 14px 8px; font-size: 24px; } .chrome-right { gap: 4px; } }
+.sound { position: relative; width: 52px; height: 48px; margin-top: 2px; color: inherit; display: grid; place-items: center; }
+.sound-art { position: absolute; inset: 8px 10px; width: calc(100% - 20px); height: calc(100% - 16px); }
+.sound-strike { position: absolute; inset: 8px 10px; width: calc(100% - 20px); height: calc(100% - 16px); opacity: 1; }
+.sound.on .sound-strike { opacity: 0; }
+.tag { position: relative; display: block; margin-top: -14px; padding-top: 34px; text-decoration: none; color: inherit; transform-origin: 50% 0; animation: tag-sway 5.5s ease-in-out infinite; }
+.tag:hover, .tag:focus-visible { animation-duration: 1.4s; }
+.tag-string { position: absolute; left: 50%; top: 0; width: 12px; height: 40px; margin-left: -6px; color: inherit; }
+.tag-body { position: relative; display: block; white-space: nowrap; min-width: 92px; min-height: 48px; padding: 12px 22px 8px; font: 700 clamp(26px, 2vw, 30px)/1.1 var(--font); text-align: center; color: var(--night); }
+.tag-body .fill { fill: var(--cream); }
+.tag-body .scribble-hand path, .tag-body .scribble-hand { color: var(--cream); }
+html.on-cream .chrome { color: var(--night); }
+.chrome::before { content: ""; position: absolute; inset: 0 0 -22px 0; z-index: -1; background: linear-gradient(rgba(31, 63, 209, 0.9) 45%, rgba(31, 63, 209, 0)); pointer-events: none; transition: background 0.5s ease; }
+html.on-cream .chrome::before { background: linear-gradient(rgba(251, 251, 248, 0.95) 45%, rgba(251, 251, 248, 0)); }
+html.on-cream .tag-body { color: var(--cream); }
+html.on-cream .tag-body .fill { fill: var(--night); }
+@keyframes tag-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+
+/* ---------- the clock of the night: a moon that slides down a line and says what time it is ---------- */
+.night-clock { position: fixed; z-index: 30; color: var(--cream); pointer-events: none; transition: color 0.5s ease; font: 700 clamp(22px, 1.6vw, 26px)/1 var(--font); text-shadow: 0 0 10px var(--night); }
+.nc-line { display: none; position: absolute; right: 12px; top: 0; width: 6px; height: 100%; }
+.nc-rider { position: absolute; display: flex; align-items: center; gap: 8px; }
+.nc-moon { width: 34px; height: 30px; flex: none; }
+html.on-cream .night-clock { color: var(--night); text-shadow: 0 0 10px var(--cream); }
+@media (max-width: 899px), (orientation: portrait) {
+  .night-clock { left: var(--margin); bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .nc-rider { position: static; }
+}
+html.in-day .night-clock { opacity: 0; }
+.night-clock { transition: color 0.5s ease, opacity 0.6s ease; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .night-clock { right: var(--margin); top: 24svh; height: 52svh; width: 150px; }
+  .nc-line { display: block; }
+  .nc-rider { right: 0; top: 0; flex-direction: row-reverse; transform: translateY(var(--ride, 0px)); }
+  .nc-rider span { text-align: right; }
+}
+
+/* ---------- small hand-lettered things ---------- */
+.kicker { position: relative; display: inline-block; margin: 0 0 0.9em; padding-bottom: 8px; font: 700 clamp(22px, 1.5vw, 38px)/1.1 var(--font); letter-spacing: 0.02em; }
+.kicker .kick-line { position: absolute; left: 0; bottom: -4px; width: 100%; height: 14px; color: currentColor; }
+.kicker.drawn { text-decoration: none; }
+.kicker:not(.drawn) { text-decoration: underline wavy; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.scene h2 { font-size: clamp(40px, min(7.4vw, 11.5svh), 190px); line-height: 0.96; margin: 0 0 0.32em; max-width: 9em; }
+.scene-copy p:not(.kicker):not(.whisper):not(.verse-tag) { font-size: clamp(22px, min(1.9vw, 3.1svh), 46px); line-height: 1.22; max-width: 22em; margin: 0 0 0.7em; }
+.whisper { min-height: 1.3em; font: 700 clamp(26px, 2.2vw, 52px)/1.15 var(--font); margin: 0.4em 0 0; }
+.scene-copy { position: relative; z-index: 3; }
+
+/* ---------- 1. the title sits behind the sofa ---------- */
+.hero { position: relative; min-height: 100svh; overflow: hidden; }
+.hero-sky, .hero-front { position: absolute; inset: 0; pointer-events: none; }
+.hero-sky { z-index: 1; } .hero-title { z-index: 2; } .hero-front { z-index: 3; } .hero-text { z-index: 4; }
+.layer { position: absolute; max-width: none; height: auto; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.l-window { left: -4vw; top: 31svh; width: min(56vw, 112svh); -webkit-mask-image: radial-gradient(ellipse 68% 66% at 52% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 68% 66% at 52% 48%, #000 62%, transparent 100%); }
+.l-far { left: -6vw; bottom: -2svh; width: 112vw; opacity: 0.85; }
+.l-girl { left: 24vw; bottom: -19svh; width: min(62vw, 118svh); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
+.l-near { left: -6vw; bottom: -14svh; width: 112vw; }
+.hero-title { position: absolute; left: 0; right: 0; top: calc(var(--head-h) + 13svh); margin: 0; text-align: center; line-height: 0.82; }
+.hero-title span { display: block; font: 700 min(19.2vw, 36svh)/0.9 var(--font); letter-spacing: -0.015em; text-shadow: 0 0 40px rgba(12, 27, 120, 0.55); -webkit-text-stroke: 0.075em var(--night); paint-order: stroke fill; }
+.hero-text { position: absolute; left: var(--margin); top: calc(var(--head-h) + 2px); max-width: min(21em, 36vw); text-shadow: 0 0 14px var(--night), 0 0 4px var(--night); }
+.hero-text .lead { font-size: clamp(22px, min(1.7vw, 3svh), 42px); line-height: 1.2; margin: 0 0 0.6em; }
+.hero-text .kicker { margin-bottom: 0.7em; }
+.clock { font-weight: 700; margin: 0; font-size: clamp(22px, 1.6vw, 40px); }
+.scroll-hint { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: clamp(20px, 1.4vw, 24px); text-shadow: 0 0 12px var(--night); pointer-events: none; }
+.scroll-hint span { display: inline-block; animation: nudge 2.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint span { animation: none; } }
+
+@media (max-width: 899px), (orientation: portrait) {
+  .hero { min-height: max(100svh, 700px); display: flex; flex-direction: column; }
+  .hero-title { position: relative; top: auto; left: auto; right: auto; padding-top: calc(var(--head-h) + 3svh); text-align: left; padding-inline: var(--margin); }
+  .hero-title span { font-size: min(23vw, 26svh); }
+  .hero-text { position: relative; inset: auto; max-width: 26em; margin: 10px var(--margin) 0; }
+  .l-window { left: -12vw; top: 57%; width: 120vw; }
+  .l-far { left: -10vw; bottom: 4svh; width: 130vw; }
+  .l-girl { left: -6vw; bottom: 0; width: 120vw; }
+  .l-near { left: -10vw; bottom: -6svh; width: 130vw; }
+  .scroll-hint { bottom: calc(60px + env(safe-area-inset-bottom)); text-align: right; padding-right: var(--margin); }
+}
+@media (max-width: 899px) and (orientation: landscape) {
+  /* a phone on its side: title and words side by side, picture below them */
+  .hero { min-height: 640px; }
+  .hero-title { text-align: left; left: var(--margin); right: auto; top: calc(var(--head-h) - 6px); }
+  .hero-title span { font-size: 22vw; }
+  .hero-text { position: absolute; right: var(--margin); left: auto; width: 44vw; max-width: none; padding-top: 0; top: calc(var(--head-h) + 6px); }
+  .l-window { top: 150px; left: -4vw; width: 60vw; }
+  .l-far { bottom: 0; } .l-near { bottom: -80px; }
+  .l-girl { left: 28vw; bottom: -40px; width: 58vw; }
+  .scroll-hint { display: none; }
+}
+
+/* ---------- stages: a scene is one screen of paper. pinned with css sticky when the screen is big enough ---------- */
+.scene { position: relative; z-index: 1; overflow-x: clip; }
+.stage { position: relative; width: 100%; min-height: 100svh; display: grid; gap: clamp(16px, 3vw, 40px); align-content: center; padding: calc(var(--head-h) + 20px) var(--margin) 76px; }
+.scene { --art-h: min(560px, 108vw); }
+@media (min-width: 700px) and (orientation: landscape) {
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-left: max(var(--margin), 5vw); padding-right: max(var(--margin), 5vw); padding-bottom: 40px; }
+  .scene { --art-h: min(1000px, 80svh); }
+}
+@media (min-height: 740px), (min-width: 900px) and (min-height: 620px) {
+  html.js:not(.calm) .pin { height: calc(var(--len, 300) * 1svh); }
+  html.js:not(.calm) .pin .stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; padding-bottom: 60px; }
+  .scene { --art-h: min(1000px, 40svh); }
+}
+@media (min-height: 740px) and (min-width: 700px) and (orientation: landscape), (min-width: 900px) and (min-height: 620px) and (orientation: landscape) {
+  .scene { --art-h: min(1000px, 70svh); }
+}
+.scene-art { position: relative; display: grid; place-items: center; min-width: 0; }
+.talks { --len: 340; } .draws { --len: 300; } .morning { --len: 360; } .calls { --len: 300; }
+
+/* the call */
+.phone { display: block; position: relative; z-index: 2; width: min(calc(var(--art-h) * 1.18), 100%); height: auto; aspect-ratio: 160 / 136; color: var(--cream); overflow: visible; touch-action: pan-y; }
+.phone .fill { fill: var(--night); }
+.phone .cord { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.phone .handset-g { cursor: grab; outline: none; }
+.phone .handset-g.dragging { cursor: grabbing; }
+.phone .handset-g:focus-visible .hit { stroke: var(--cream); stroke-width: 2; stroke-dasharray: 5 5; fill: rgba(251, 251, 248, 0.08); }
+.phone .hit { fill: transparent; touch-action: none; }
+.phone .shake.ringing { animation: ringshake 1.9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+.phone .marks { transition: opacity 0.3s ease; }
+.phone.up .marks { opacity: 0; }
+@keyframes ringshake { 0%, 50%, 100% { transform: rotate(0); } 4% { transform: rotate(-1.6deg); } 8% { transform: rotate(1.6deg); } 12% { transform: rotate(-1.4deg); } 16% { transform: rotate(1.4deg); } 20% { transform: rotate(-1deg); } 24% { transform: rotate(0.8deg); } 28% { transform: rotate(0); } }
+.halo { position: absolute; z-index: 1; width: min(150%, 135svh); max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0.55; pointer-events: none; mix-blend-mode: screen; }
+
+/* the talk */
+.plate { position: relative; z-index: 2; display: block; height: var(--art-h); width: auto; aspect-ratio: 912 / 1216; margin: 8px auto 0; opacity: 0.95; pointer-events: none; }
+@media (min-width: 700px) and (orientation: landscape) { .plate { position: absolute; height: calc(var(--art-h) * 1.1); right: max(var(--margin), 8vw); bottom: 4svh; margin: 0; } }
+@media (min-height: 740px), (min-width: 900px) and (min-height: 620px) { .plate { position: absolute; height: calc(var(--art-h) * 1.1); bottom: 4svh; margin: 0; left: 50%; transform: translateX(-50%); } }
+@media (min-width: 700px) and (orientation: landscape) and (min-height: 600px) { .plate { left: auto; right: max(var(--margin), 8vw); transform: none; } }
+.talks .stage { align-content: start; }
+.talks .scene-copy { max-width: 26em; }
+.breath { display: flex; flex-wrap: wrap; gap: 6px 22px; position: relative; z-index: 4; margin: 1.2em 0 0; padding: 0; }
+.breath li { font: 700 clamp(24px, 2.2vw, 52px)/1.05 var(--font); text-shadow: 0 0 10px var(--night), 0 0 4px var(--night), 0 0 18px var(--night); }
+@media (min-width: 700px) and (orientation: landscape) { .talks .stage { align-content: center; } .talks .breath { grid-column: 1 / -1; } }
+@media (max-width: 899px), (orientation: portrait) { .talks .stage { padding-bottom: 20px; } }
+html.fly .breath { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; z-index: 4; }
+html.fly .breath li { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+html.fly .breath li[data-d="1"] { font-size: clamp(26px, 3.3vw, 80px); }
+html.fly .breath li[data-d="2"] { font-size: clamp(22px, 2.5vw, 60px); opacity: 0; }
+html.fly .breath li[data-d="3"] { font-size: clamp(20px, 1.9vw, 44px); filter: blur(0.6px); }
+
+/* the drawing: a picture taped up, drawn in pen, then filled in */
+.frame { position: relative; margin: 0; justify-self: center; width: calc(var(--art-h) * 0.8); max-width: 100%; aspect-ratio: 4 / 5; min-width: 0; }
+.frame-pic { position: absolute; inset: 0; }
+.frame-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame .fill { --p: 1; -webkit-mask-image: linear-gradient(to top, #000 calc(var(--p) * 112% - 12%), transparent calc(var(--p) * 112%)); mask-image: linear-gradient(to top, #000 calc(var(--p) * 112% - 12%), transparent calc(var(--p) * 112%)); }
+.penline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; color: var(--cream); }
+.tape { position: absolute; z-index: 4; width: 92px; height: 38px; color: var(--night); }
+.tape .fill { fill: var(--cream); }
+.tape-a { left: -26px; top: -12px; transform: rotate(-38deg); }
+.tape-b { right: -26px; top: -12px; transform: rotate(36deg); }
+
+/* the morning: the sky comes up from the bottom, the curtains open */
+.morning { background: transparent; }
+.sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; --g1: 0%; --g2: 0%; --g3: 0%;
+  background: linear-gradient(to top, var(--cream) 0%, var(--cream) var(--g1), #A9B8F6 var(--g2), rgba(31, 63, 209, 0) var(--g3)); }
+.morning .stage { z-index: 1; }
+.curtain-stage { position: relative; justify-self: center; height: var(--art-h); aspect-ratio: 3 / 4; max-width: 100%; z-index: 2; }
+.cartoon { position: absolute; inset: 0; margin: 0; }
+.cartoon img { width: 100%; height: 100%; object-fit: cover; }
+.curtain { position: absolute; top: -14px; bottom: -6px; width: 52%; z-index: 2; color: var(--cream); }
+.curtain svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.curtain .fill { fill: #16299f; }
+.curtain.cl { left: -8px; transform-origin: 0 50%; } .curtain.cr { right: -8px; transform-origin: 100% 50%; }
+.verse { margin: 1.1em 0 0; padding: 0; max-width: 22em; }
+.verse p { margin: 0; font-size: clamp(22px, min(1.9vw, 3svh), 44px); line-height: 1.2; }
+.verse .verse-tag { font-size: 0.8em; opacity: 0.85; margin-bottom: 0.2em; }
+html.js:not(.calm) .morning .scene-copy { color: var(--ink-now, var(--cream)); }
+@media (max-width: 899px), (orientation: portrait) { .morning .stage { gap: 10px; } .curtain-stage { margin-top: 4px; } }
+
+/* moth */
+.moth { position: fixed; z-index: 35; left: 0; top: 26svh; width: 54px; height: 40px; pointer-events: none; color: var(--cream); animation: mothfly 38s linear infinite; }
+.moth svg { width: 100%; height: 100%; }
+.moth .wing-l { transform-origin: 62% 52%; animation: flap 0.34s ease-in-out infinite alternate; transform-box: fill-box; }
+.moth .wing-r { transform-origin: 38% 52%; animation: flap 0.34s ease-in-out infinite alternate-reverse; transform-box: fill-box; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.55); } }
+@keyframes mothfly { 0% { transform: translate(-80px, 4svh); } 20% { transform: translate(34vw, -6svh) rotate(8deg); } 40% { transform: translate(52vw, 12svh) rotate(-10deg); } 60% { transform: translate(72vw, 2svh) rotate(6deg); } 80% { transform: translate(88vw, 16svh) rotate(-6deg); } 100% { transform: translate(112vw, 4svh); } }
+@media (prefers-reduced-motion: reduce) { .moth { animation: none; transform: translate(calc(100vw - 110px), 26svh); } .moth .wing-l, .moth .wing-r { animation: none; } }
+
+/* little hand-drawn accents on top of the art */
+.acc { position: absolute; z-index: 6; pointer-events: none; color: var(--star); overflow: visible; }
+.acc.acc-pale { color: var(--cream); }
+
+/* ---------- the day: the line, the slips, the desk ---------- */
+.end { padding: clamp(70px, 10vw, 150px) 0 0; position: relative; z-index: 2; overflow: hidden; }
+.end-grid { display: grid; gap: clamp(30px, 5vw, 70px); align-items: end; }
+@media (min-width: 800px) { .end-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.end h2 { font-size: clamp(44px, 7vw, 170px); }
+.small { font-size: 0.78em; opacity: 0.85; }
+.desk { position: relative; display: grid; justify-items: center; padding-top: 120px; }
+.desk .phone { color: var(--night); width: min(100%, 520px); }
+.desk .phone .fill { fill: var(--cream); }
+.desk .phone .marks { display: none; }
+.sun { position: absolute; z-index: 0; right: 6%; top: -10px; width: min(46%, 230px); height: auto; aspect-ratio: 1; color: var(--night); }
+.desk-note { margin: 4px 0 0; font: 700 clamp(26px, 2vw, 32px)/1.1 var(--font); }
+.foot { padding: clamp(50px, 7vw, 100px) 0 calc(60px + env(safe-area-inset-bottom)); }
+.foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* nothing but a light line of text for people without scripts */
+html:not(.js) .night-clock, html:not(.js) .grain { display: none; }
+
+/* richer plates behind the call and the talk */
+.phone-art { --pw: min(calc(var(--art-h) * 1.18), 100%); }
+.lamp { position: absolute; z-index: 0; left: 50%; top: -29.5%; width: calc(var(--pw) * 2.3); max-width: none; height: auto; transform: translateX(-60%); pointer-events: none; }
+.smoke { position: absolute; z-index: 1; max-width: none; height: auto; pointer-events: none; will-change: transform; }
+.s-far { right: 0; bottom: -10svh; width: 70vw; opacity: 0.8; }
+.s-near { z-index: 2; right: -6vw; bottom: -14svh; width: 56vw; opacity: 0.35; }
+@media (max-width: 899px), (orientation: portrait) {
+  .s-far { left: -10vw; width: 150vw; } .s-near { right: -30vw; width: 160vw; }
+}
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .lamp { -webkit-mask-image: linear-gradient(to right, transparent 28%, #000 46%); mask-image: linear-gradient(to right, transparent 28%, #000 46%); }
+}
+@media (min-width: 900px) and (orientation: landscape) { .stage { padding-right: 160px; } .end-grid, .block .page { max-width: calc(100% - 2 * var(--margin)); } }
+@media (min-width: 1800px) { .page { width: min(100% - 2 * var(--margin), 1500px); } .track { padding-inline: max(var(--margin), calc((100vw - 1500px) / 2)); } .peg-item { width: clamp(240px, 22vw, 560px); } }
+@media (orientation: portrait) and (min-height: 900px) { .scene { --art-h: min(1000px, 48svh); } }
+
+/* stippled hills along the foot of the night scenes, the same ground as the first screen */
+.ground { position: absolute; z-index: 0; left: -6vw; bottom: -8svh; width: 112vw; max-width: none; height: auto; opacity: 0.55; pointer-events: none; will-change: transform; }
+
+/* without scripts, or with reduced motion, the curtains are already open and the morning is plain */
+html.calm .curtain, html:not(.js) .curtain { transform: scaleX(0.16); }
+html:not(.js) .sound { display: none; }
+html.calm .sky { --g1: 100%; --g2: 118%; --g3: 155%; }
+html.calm .morning .scene-copy, html.calm .morning .curtain { color: var(--night); }
+
+@media (max-width: 899px), (orientation: portrait) { .acc-wide { display: none; } }
+
+/* the morning, stippled in ink on the cream: a sun up in the corner, soft hills along the foot */
+.day-sun { position: absolute; z-index: 0; right: max(0px, 3vw); top: clamp(60px, 8vw, 140px); width: min(46vw, 640px); max-width: none; height: auto; pointer-events: none; opacity: 0.9; }
+.day-art { position: absolute; z-index: 0; left: 0; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; pointer-events: none; opacity: 0.85; }
+.end .foot { position: relative; z-index: 1; }
+@media (max-width: 799px) { .day-sun { width: 70vw; top: 60px; right: -24vw; opacity: 0.4; } }

@@ -2,30 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>inksomnia: night journal</title>
-<meta name="description" content="inksomnia phones you at night. you talk about your day, and by morning it has drawn cartoons, a limerick and a song from what you said.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>inksomnia: a voice journal that phones you at night</title>
+<meta name="description" content="inksomnia phones you at night. you talk about your day, and by morning it has made cartoons, a little limerick and a song from what you said. try plus free.">
 <link rel="canonical" href="https://inksomnia.macon.id/">
-<link rel="preload" href="fonts/Gaegu-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<style>
-  @font-face { font-family: "Gaegu"; src: url("fonts/Gaegu-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Gaegu"; src: url("fonts/Gaegu-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-  :root { --ink: #1F3FD1; --paper: #FBFBF8; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 1.2rem; background: var(--paper); color: var(--ink);
-    font-family: "Gaegu", "Comic Sans MS", cursive; text-align: center; padding: 2rem;
-  }
-  h1 { font-size: clamp(3.5rem, 14vw, 7rem); font-weight: 700; margin: 0; line-height: 1; }
-  p { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0; }
-  a { color: var(--ink); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-</style>
+<meta name="theme-color" content="#1F3FD1">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="inksomnia">
+<meta property="og:title" content="inksomnia: a voice journal that phones you at night">
+<meta property="og:description" content="you talk about your day. by morning it has made cartoons, a limerick and a song from what you said.">
+<meta property="og:url" content="https://inksomnia.macon.id/">
+<meta property="og:image" content="https://inksomnia.macon.id/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a drawn telephone ringing under a crescent moon, with the words inksomnia and a night voice journal that phones you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6839111214">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preload" href="fonts/gaegu-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/art/girl.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/below.css">
+<script>
+  /* before first paint: tells the css that scripts are on, and whether the visitor wants less motion */
+  (function () {
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.className = "js" + (calm ? " calm" : "");
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "inksomnia: night voice journal",
+  "alternateName": "inksomnia",
+  "operatingSystem": "iOS",
+  "applicationCategory": "LifestyleApplication",
+  "description": "a voice journal that phones you at night. you talk about your day, and by morning it has made cartoons, a limerick and a song from what you said.",
+  "url": "https://inksomnia.macon.id/",
+  "downloadUrl": "https://apps.apple.com/app/id6839111214",
+  "installUrl": "https://apps.apple.com/app/id6839111214",
+  "image": "https://inksomnia.macon.id/assets/og.png",
+  "offers": [
+    { "@type": "Offer", "name": "inksomnia plus, weekly", "price": "2.99", "priceCurrency": "USD", "url": "https://apps.apple.com/app/id6839111214" },
+    { "@type": "Offer", "name": "inksomnia plus, monthly (1 week free trial)", "price": "8.99", "priceCurrency": "USD", "url": "https://apps.apple.com/app/id6839111214" },
+    { "@type": "Offer", "name": "inksomnia plus, yearly (2 weeks free trial)", "price": "69.99", "priceCurrency": "USD", "url": "https://apps.apple.com/app/id6839111214" }
+  ]
+}
+</script>
 </head>
 <body>
-  <h1>inksomnia.</h1>
-  <p>coming soon, tonight.</p>
-  <p><a href="https://apps.apple.com/app/id6839111214">get it on the app store</a></p>
+<a class="skip" href="#six">skip the night, go to the daylight</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="chrome">
+  <a class="logo" id="logo" href="#hero" aria-label="inksomnia, back to the top"><svg class="logo-moon" aria-hidden="true" focusable="false"></svg><span>inksomnia</span></a>
+  <div class="chrome-right">
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="sound is off. tap to turn it on"><svg class="sound-art" aria-hidden="true" focusable="false"></svg></button>
+    <a class="tag" id="tag" href="https://apps.apple.com/app/id6839111214" aria-label="get inksomnia on the app store"><svg class="tag-string" aria-hidden="true" focusable="false"></svg><span class="tag-body">get it</span></a>
+  </div>
+</header>
+<div class="night-clock" id="nightclock" aria-hidden="true"><svg class="nc-line" id="nc-line" focusable="false"></svg><div class="nc-rider" id="nc-rider"><svg class="nc-moon" id="nc-moon" focusable="false"></svg><span id="nc-time">11:20pm</span></div></div>
+<div class="moth" id="moth" hidden aria-hidden="true"><svg focusable="false"></svg></div>
+
+<main id="main">
+
+  <section class="hero night" id="hero" aria-labelledby="hero-title">
+    <div class="hero-sky" aria-hidden="true">
+      <img class="layer l-window" src="assets/art/window-moon.webp" width="1152" height="624" alt="" decoding="async">
+      <img class="layer l-far" src="assets/art/dunes-far.webp" width="1800" height="520" alt="" decoding="async">
+    </div>
+    <h1 class="hero-title" id="hero-title"><span>inksomnia</span></h1>
+    <div class="hero-front">
+      <img class="layer l-girl" src="assets/art/girl.webp" width="1440" height="1167" alt="a woman lying back on a sofa at night, talking on the phone, a cat asleep against her legs" decoding="async" fetchpriority="high">
+      <img class="layer l-near" src="assets/art/dunes-near.webp" width="1800" height="520" alt="" decoding="async">
+    </div>
+    <div class="hero-text">
+      <p class="kicker">the night journal that calls you</p>
+      <p class="lead">every night it gives you a call. you talk about your day, and by morning it has drawn it.</p>
+      <p class="clock" id="clock-text">it's late where you are.</p>
+    </div>
+    <p class="scroll-hint"><span>scroll down. it's a long night.</span></p>
+  </section>
+
+  <section class="scene pin calls night" id="calls" aria-labelledby="calls-t" data-time="11:42pm">
+    <div class="stage">
+      <div class="scene-copy">
+        <p class="kicker">11:42pm, the call</p>
+        <h2 id="calls-t">it calls you.</h2>
+        <p>every night, at the time you pick, it rings like a real phone call. or spin the dial and call whenever you like.</p>
+        <p>no typing, no blank page. pick up, and talk.</p>
+        <p class="whisper" id="whisper" aria-live="polite"></p>
+      </div>
+      <div class="scene-art phone-art">
+        <img class="lamp" src="assets/art/lamp-wall.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+        <img class="halo" src="assets/art/halo.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async">
+        <svg class="phone" id="phone" role="group" aria-label="a ringing telephone. pick up the handset by dragging it, or press it." focusable="false"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene pin talks night" id="talks" aria-labelledby="talks-t" data-time="12:30am">
+    <div class="stage">
+      <img class="ground" src="assets/art/dunes-far.webp" width="1800" height="520" alt="" loading="lazy" decoding="async">
+      <img class="smoke s-far" src="assets/art/breath-far.webp" width="1500" height="1000" alt="" loading="lazy" decoding="async">
+      <img class="plate" src="assets/art/kitchen.webp" width="912" height="1216" alt="" loading="lazy" decoding="async">
+      <img class="smoke s-near" src="assets/art/breath-near.webp" width="1500" height="1000" alt="" loading="lazy" decoding="async">
+      <div class="scene-copy">
+        <p class="kicker">12:30am, the talk</p>
+        <h2 id="talks-t">you talk about your day.</h2>
+        <p>the good bits, the awkward bits, the person who made you laugh. a friendly voice that remembers what you told it last time.</p>
+      </div>
+      <ul class="breath" aria-label="things you might say on a call">
+        <li data-d="1">the good bits</li>
+        <li data-d="3">biscuit in a cowboy hat</li>
+        <li data-d="2">the awkward bits</li>
+        <li data-d="1">who made you laugh</li>
+        <li data-d="3">that one meeting</li>
+        <li data-d="2">the bread finally rose</li>
+        <li data-d="1">what you're dreading</li>
+        <li data-d="3">a quiet minute</li>
+        <li data-d="2">no typing</li>
+        <li data-d="1">just talk</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene pin draws night" id="draws" aria-labelledby="draws-t" data-time="2:10am">
+    <div class="stage">
+      <div class="scene-copy">
+        <p class="kicker">2:10am, the drawing</p>
+        <h2 id="draws-t">it draws while you sleep.</h2>
+        <p>then it gets drawing. cartoons, a little limerick and a song, made from what you said.</p>
+        <p>pick how it draws: pen and ink, comic book, watercolour, kids' book, newspaper strip or pixel art.</p>
+      </div>
+      <img class="ground" src="assets/art/dunes-near.webp" width="1800" height="520" alt="" loading="lazy" decoding="async">
+      <figure class="frame">
+        <div class="frame-pic">
+          <img class="pen" src="assets/art/classic-ink.webp" width="960" height="810" alt="a woman on a sofa on the phone, drawn in pen lines" loading="lazy" decoding="async">
+          <img class="fill" src="assets/art/comic-duo.webp" width="912" height="1216" alt="the same night as a comic-book cartoon, in ink blue and cream" loading="lazy" decoding="async">
+        </div>
+        <svg class="penline" id="penline" aria-hidden="true" focusable="false"></svg>
+        <svg class="tape tape-a" aria-hidden="true" focusable="false"></svg>
+        <svg class="tape tape-b" aria-hidden="true" focusable="false"></svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene pin morning night" id="morning" aria-labelledby="morning-t" data-time="6:50am">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="scene-copy">
+        <p class="kicker">6:50am, the morning</p>
+        <h2 id="morning-t">by morning, it's waiting.</h2>
+        <p>your night is behind the curtains: cartoons, a little limerick and a song. keep the ones you love, say "nope" to the ones you don't.</p>
+        <blockquote class="verse">
+          <p class="verse-tag">a verse from one night</p>
+          <p>there once was a slide deck so fine,<br>it behaved itself line after line.</p>
+        </blockquote>
+      </div>
+      <div class="curtain-stage">
+        <figure class="cartoon"><img src="assets/img/night-kitchen.webp" width="640" height="854" alt="a comic panel made from a call: two friends laugh over a golden loaf of bread in a floury kitchen while a cat watches" loading="lazy" decoding="async"></figure>
+        <div class="curtain cl" aria-hidden="true"><svg></svg></div>
+        <div class="curtain cr" aria-hidden="true"><svg></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block cream" id="six" aria-labelledby="six-t">
+    <div class="page">
+      <p class="kicker">in the daylight, the line</p>
+      <h2 id="six-t">six ways to draw your day.</h2>
+      <p class="big-p">pen and ink, comic book, watercolour, kids' book, newspaper strip and pixel art. the same night, six looks. keep everything pegged on one washing line.</p>
+    </div>
+    <div class="line-scroll" id="styleline" tabindex="0" role="group" aria-label="six drawing styles on a washing line. drag, swipe or use the arrow keys to slide the line.">
+      <ul class="track">
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-classic.webp" width="520" height="694" loading="lazy" decoding="async" alt="pen and ink: a woman on a sofa talks on the phone under a full moon, a cat asleep beside her"></div><figcaption class="name">pen and ink</figcaption></figure></li>
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-comic.webp" width="520" height="694" loading="lazy" decoding="async" alt="comic book: the same night, with bold outlines and a yellow sofa"></div><figcaption class="name">comic book</figcaption></figure></li>
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-watercolour.webp" width="520" height="694" loading="lazy" decoding="async" alt="watercolour: the same night in soft washes of colour"></div><figcaption class="name">watercolour</figcaption></figure></li>
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-kidsbook.webp" width="520" height="694" loading="lazy" decoding="async" alt="kids' book: the same night in warm coloured pencil"></div><figcaption class="name">kids' book</figcaption></figure></li>
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-newspaper.webp" width="520" height="694" loading="lazy" decoding="async" alt="newspaper strip: the same night as an old black and white newspaper page"></div><figcaption class="name">newspaper strip</figcaption></figure></li>
+        <li class="peg-item"><figure><div class="pic"><img src="assets/img/style-pixel.webp" width="520" height="694" loading="lazy" decoding="async" alt="pixel art: the same night as a small pixel scene"></div><figcaption class="name">pixel art</figcaption></figure></li>
+      </ul>
+    </div>
+    <p class="page swipe" aria-hidden="true">drag the line sideways</p>
+    <div class="page">
+      <p class="more">and: a page for every night (what you said, who you talked about, one good thing), a calendar of every night you called with your streak, your week, month and year wrapped up to look back on, friends as a row of mailboxes (fold a drawing into a paper plane and throw it, or clink phones), pick its voice and its mood and dress it up, your own ink and paper colours, a wind-down for nights you can't sleep (slow breathing, rain, crickets or the sea). at night you can pull the lamp cord, meet the moth after 1am, see tonight's real weather on your window and blow out a bedside candle. in the morning, scratch off last night's drawing and find a note in a bottle.</p>
+    </div>
+  </section>
+
+  <section class="block cream" id="plus" aria-labelledby="plus-t">
+    <div class="page">
+      <p class="kicker">and, if you want more, plus</p>
+      <h2 id="plus-t">try plus free.</h2>
+      <p class="big-p">2 weeks free on the yearly plan, 1 week on the monthly. without plus you get 3 calls a week.</p>
+    </div>
+    <div class="line-scroll slips" id="priceline" tabindex="0" role="group" aria-label="three plus plans on a washing line. drag, swipe or use the arrow keys to slide the line.">
+      <ul class="track">
+        <li class="peg-item"><a class="slip" href="https://apps.apple.com/app/id6839111214"><h3>weekly</h3><span class="price">$2.99</span><span class="per">a week</span></a></li>
+        <li class="peg-item"><a class="slip" href="https://apps.apple.com/app/id6839111214"><h3>monthly</h3><span class="price">$8.99</span><span class="per">a month</span><span class="trial">1 week free</span></a></li>
+        <li class="peg-item"><a class="slip slip-year" href="https://apps.apple.com/app/id6839111214"><h3>yearly</h3><span class="price"><span class="circled">$69.99</span></span><span class="per">a year. about $5.83 a month</span><span class="trial">2 weeks free</span></a>
+          <p class="note year-note"><svg class="note-arrow" aria-hidden="true" focusable="false"></svg><span>this one. 2 weeks free first.</span></p></li>
+      </ul>
+    </div>
+    <div class="page">
+      <p>plus gives you a call every night (up to 30 minutes), two drawings a night in any style, every voice, morning calls, call-backs, bedtime stories, and songs for your month and year.</p>
+      <p class="fine">plus is weekly, monthly or yearly, renews until you cancel in your apple account settings, and is paid through apple.</p>
+    </div>
+  </section>
+
+  <section class="end cream" id="end" aria-labelledby="end-t" data-time="7:10am">
+    <img class="day-sun" src="assets/art/day-sun.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+    <img class="day-art" src="assets/art/day-hills.webp" width="1600" height="330" alt="" loading="lazy" decoding="async">
+    <div class="page end-grid">
+      <div class="end-copy">
+        <p class="kicker">7:10am, good morning</p>
+        <h2 id="end-t">private by design.</h2>
+        <p class="big-p">your calls are yours. friends only ever see what you choose to send them. delete your account any time from the app and everything goes with it.</p>
+        <p class="quiet">a journal with company, not therapy.</p>
+        <p class="small">inksomnia is not therapy or an emergency service.</p>
+        <p class="again-row"><a class="btn big" href="https://apps.apple.com/app/id6839111214">get it on the app store</a></p>
+      </div>
+      <div class="desk" aria-label="the telephone, back on its hook for the day">
+        <svg class="phone" id="phone2" role="group" aria-label="the telephone, quiet until tonight. you can still pick it up." focusable="false"></svg>
+        <p class="desk-note" id="desk-note" aria-live="polite">it rings again tonight.</p>
+      </div>
+    </div>
+    <footer class="foot" id="foot">
+      <div class="page">
+        <nav aria-label="footer">
+          <a href="https://nightline-prod.up.railway.app/terms">terms</a>
+          <a href="https://nightline-prod.up.railway.app/privacy">privacy</a>
+          <a href="https://nightline-prod.up.railway.app/support">help</a>
+          <a href="https://apps.apple.com/app/id6839111214">app store</a>
+        </nav>
+        <p class="copy">inksomnia, 2026. come back tonight.</p>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<noscript><p class="noscript">this page plays a slow night with a little javascript. everything it says is written here without it.</p></noscript>
+
+<script src="js/doodles.js" defer></script>
+<script src="js/vendor/scribble.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

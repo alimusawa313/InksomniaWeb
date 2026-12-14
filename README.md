@@ -14,13 +14,22 @@ vanilla JS, served straight from this repo via GitHub Pages from `main` at `/`
 (`CNAME` + `.nojekyll`). Same setup as [macon.id](https://github.com/alimusawa313/MacOnWeb).
 
 ```
-index.html      placeholder for now (home page comes after the W0 direction is picked)
+index.html      the home page: one long night, plain HTML in reading order
+css/            tokens, base, scenes (the night), below (the day: washing line, slips)
+js/             main.js boots; scenes.js is the scroll show (GSAP + ScrollTrigger + Lenis);
+                stars.js, phone.js + rope.js (the telephone and its coiled cord), ink.js
+                (lumpy outlines), below.js, sound.js, clock.js; doodles.js is generated from the app
+js/vendor/      gsap, ScrollTrigger, lenis (vendored, no build step), scribble.js (the app's pen)
+assets/art/     the stippled ink-and-cream pictures (webp), made by tools/make_art*.py
+assets/img/     the six style pictures and a night picture, as the app ships them
+assets/og.png   social card, rendered from tools/og.html
+tools/          the art pipeline and the doodle picker
 CNAME           inksomnia.macon.id
 .nojekyll       no Jekyll processing
 robots.txt      AI answering bots and crawlers welcome
 sitemap.xml     only / for now
 fonts/          Gaegu (Regular, Bold), the app's font
-research/       W0 reference study; shots/ is gitignored
+research/       W0 reference study, and sleepwell-notes.md (what we learned from a craft reference)
 ```
 
 ## Design
@@ -28,6 +37,22 @@ research/       W0 reference study; shots/ is gitignored
 The look is fixed by the app: everything hand-drawn and lower-case, ink `#1F3FD1`
 on paper `#FBFBF8` only (dark mode swaps them), Gaegu, no perfect shapes, no
 stock icons. The app's real pen paths and stills are reused, never redrawn.
+
+## Art pipeline
+
+The big pictures are the app's own drawings turned into ink-and-cream stipple with Python
+(Pillow + numpy): `tools/make_art.py` (subject cut-outs from Apple's Vision foreground mask via
+`tools/mask.swift`, the window, the kitchen, the hills, the halo, film grain) and
+`tools/make_art2.py` (the lamp-lit wall and the breath-smoke plumes). The source drawings are
+read from the Nightline repo's marketing kit and are not copied here. Re-run with
+`/usr/bin/python3 tools/make_art.py` after pointing `SRC`/`OUT` at your folders.
+
+## Behaviour
+
+Everything is readable with scripts off (real text in order, plain scenes). With scripts on and
+motion allowed: smooth scroll, sticky scenes (css `position: sticky` where the screen is tall
+enough, otherwise plain scrolling), parallax, rising words, a drawing that fills in, curtains,
+a sky that comes up. With `prefers-reduced-motion`, none of that runs: still stars, still page.
 
 ## Develop
 

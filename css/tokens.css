@@ -1,0 +1,24 @@
+/* every colour on the site comes from these two. dark swaps them. */
+@property --ink   { syntax: "<color>"; inherits: true; initial-value: #1F3FD1; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #FBFBF8; }
+
+@font-face { font-family: "Gaegu"; src: url("../fonts/gaegu-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gaegu"; src: url("../fonts/gaegu-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #1F3FD1;
+  --paper: #FBFBF8;
+  --fade: 0.35s;             /* the lamp: a soft fade, never a flicker */
+  --margin: 30px;            /* text never touches the screen edge */
+  --column: 640px;
+  --pen: 2.6px;
+  --font: "Gaegu", "Comic Sans MS", cursive;
+  transition: --ink var(--fade) ease, --paper var(--fade) ease;
+}
+:root.dark  { --ink: #FBFBF8; --paper: #1F3FD1; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.js) { --ink: #FBFBF8; --paper: #1F3FD1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 0.01s; }
+}
