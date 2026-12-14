@@ -15,19 +15,26 @@ vanilla JS, served straight from this repo via GitHub Pages from `main` at `/`
 
 ```
 index.html      the home page: one long night, plain HTML in reading order
+pricing/ faq/ about/ wind-down/
+                the inner pages (cream "morning" pages; wind-down is night ink). Plain static html,
+                written by tools/build-pages.mjs so the head, header, price slips and footer match
 css/            tokens, base, scenes (the night), below (the day: washing line, slips)
 js/             main.js boots; scenes.js is the scroll show (GSAP + ScrollTrigger + Lenis);
                 stars.js, phone.js + rope.js (the telephone and its coiled cord), ink.js
                 (lumpy outlines), below.js, sound.js, clock.js; doodles.js is generated from the app
+js/page.js      the inner pages' pen (header, labels, boxes, doodle marks), built on ink.js + below.js
+js/winddown.js  the drawn breath (in 4, hold 2, out 6) and the sound buttons; sleep-worklet.js is
+                the app's sleep-sound generator (rain, crickets, sea) ported to an AudioWorklet
 js/vendor/      gsap, ScrollTrigger, lenis (vendored, no build step), scribble.js (the app's pen)
 assets/art/     the stippled ink-and-cream pictures (webp), made by tools/make_art*.py
 assets/img/     the six style pictures and a night picture, as the app ships them
-assets/og.png   social card, rendered from tools/og.html
-tools/          the art pipeline and the doodle picker
+assets/og*.png  social cards: og.png from tools/og.html, og-<page>.png from tools/og-page.html (node tools/og-render.mjs)
+tools/          the art pipeline, the doodle picker, build-pages.mjs + faq-data.mjs (the inner pages and the
+                faq's answers, which also write its FAQPage JSON-LD), og-page.html + og-render.mjs
 CNAME           inksomnia.macon.id
 .nojekyll       no Jekyll processing
 robots.txt      AI answering bots and crawlers welcome
-sitemap.xml     only / for now
+sitemap.xml     the home page and the four inner pages
 fonts/          Gaegu (Regular, Bold), the app's font
 research/       W0 reference study, and sleepwell-notes.md (what we learned from a craft reference)
 ```
@@ -62,6 +69,11 @@ No tooling required, serve the folder:
 python3 -m http.server 8080   # then http://localhost:8080
 ```
 
+The inner pages are generated: edit `tools/build-pages.mjs` (or `tools/faq-data.mjs` for the faq),
+run `node tools/build-pages.mjs`, and commit the html it writes. The home page is hand-made.
+Every App Store link is `?ct=web-<page>&mt=8`; the owner still has to add `pt=` (see
+`research/W2-search-console.md`).
+
 Deploys are a push to `main` (GitHub Pages). The DNS record is
 `CNAME inksomnia -> alimusawa313.github.io`; turn on "enforce HTTPS" once it resolves.
 
@@ -70,7 +82,7 @@ Deploys are a push to `main` (GitHub Pages). The DNS record is
 - **W0** reference study: real screenshots of hand-made sites, competitors and
   indie app sites, then 2 or 3 home page directions (`research/W0.md`).
 - **W1** the home page as one night, run on the visitor's own clock.
-- **W2** pricing, FAQ, about and the wind-down page, plus what every page gets:
+- **W2** (done) pricing, FAQ, about and the wind-down page, plus what every page gets:
   the App Store tag, pricing slips, a preview image per page, structured data,
   sitemap, Search Console, and per-page App Store campaign links.
 - **W3** the three "alternative" pages (Rosebud, Day One, Reflection).
