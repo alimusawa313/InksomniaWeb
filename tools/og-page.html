@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+/* the 1200x630 preview card for an inner page, made like tools/og.html. Pick the page with ?page=pricing|faq|about|wind-down */
+@font-face { font-family: "Gaegu"; src: url("../fonts/gaegu-Bold.woff2") format("woff2"); font-weight: 700; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1F3FD1; font-family: "Gaegu", cursive; color: #FBFBF8; text-transform: lowercase; font-weight: 700; }
+.art { position: absolute; }
+.dunes { left: -20px; bottom: -150px; width: 1240px; }
+.brand { position: absolute; left: 60px; top: 40px; font-size: 52px; line-height: 1; text-shadow: 0 0 14px #1F3FD1; }
+h1 { position: absolute; left: 56px; top: 105px; margin: 0; font-size: 210px; line-height: 0.9; text-shadow: 0 0 40px rgba(12, 27, 120, 0.55); }
+p { position: absolute; left: 60px; top: 345px; margin: 0; font-size: 50px; line-height: 1.05; max-width: 620px; text-shadow: 0 0 14px #1F3FD1; }
+.price { position: absolute; left: 60px; top: 470px; font-size: 44px; line-height: 1.05; max-width: 700px; text-shadow: 0 0 14px #1F3FD1; }
+</style></head><body>
+<img class="art dunes" src="../assets/art/dunes-near.webp">
+<div class="brand">inksomnia</div>
+<h1 id="t"></h1><div class="price" id="pr"></div><p id="s"></p>
+<script>
+const P = {
+  pricing: { t: "pricing", s: "free to start. plus when you want more.", pr: "$2.99 a week, $8.99 a month,<br>$69.99 a year", art: "lamp-wall.webp", css: "right:-60px;top:70px;width:760px;-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 46%,#000 55%,transparent 100%)" },
+  faq: { t: "faq", s: "questions people ask about the night journal that calls you", art: "kitchen.webp", css: "right:30px;top:-30px;width:470px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)" },
+  about: { t: "about", s: "a journal with company, at night", art: "window-moon.webp", css: "right:-30px;top:60px;width:760px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)" },
+  "wind-down": { t: "wind-down", s: "breathe slowly. rain, crickets or the sea.", art: "breath-far.webp", css: "right:-40px;top:40px;width:900px;opacity:.9" },
+};
+const page = new URLSearchParams(location.search).get("page") || "pricing", d = P[page];
+t.textContent = d.t; s.textContent = d.s; if (d.pr) pr.innerHTML = d.pr;
+if (page === "wind-down") document.getElementById("t").style.fontSize = "170px";
+const img = new Image(); img.className = "art"; img.src = "../assets/art/" + d.art; img.style.cssText = d.css;
+document.body.insertBefore(img, document.getElementById("t"));
+</script>
+</body></html>
