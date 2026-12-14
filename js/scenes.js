@@ -190,10 +190,9 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
   // ---- the day: things come in as you reach them
   const dayEls = $$(".block .page > *, .block .more, .end .page .end-copy > *, .desk, .line-scroll, .swipe");
   gsap.set(dayEls, { opacity: 0, y: 36 });
-  ScrollTrigger.batch(dayEls, {
-    start: "top 92%", once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, stagger: 0.1, duration: 1, ease: "power2.out", overwrite: true }),
-  });
+  // shown however they are reached: scrolled to, jumped past (a link, a fast fling) or come back up to
+  const show = (els) => gsap.to(els, { opacity: 1, y: 0, stagger: 0.1, duration: 1, ease: "power2.out", overwrite: true });
+  ScrollTrigger.batch(dayEls, { start: "top 92%", once: true, onEnter: show, onLeave: show, onEnterBack: show });
 
   // ---- the clock of the night, and who is dark and who is light
   ScrollTrigger.create({ trigger: "#six", start: "top 70px", endTrigger: "#end", end: "bottom top", onToggle: (s) => { inCream = s.isActive; sync(); } });

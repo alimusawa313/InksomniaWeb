@@ -15,6 +15,16 @@ const CORD = 104;                           // the most the cord will stretch to
 const FLOOR = 104;                          // the desk
 const BOIL_MS = 120;
 
+/** A solid shape under a drawing, so what's behind the phone (the lamp's light, the desk line)
+ *  doesn't show through it. `d` is the drawing's own closed outline. */
+function solid(inner, d) {
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", d);
+  p.setAttribute("class", "fill");
+  inner.insertBefore(p, inner.firstChild);
+}
+const outlineOf = (name) => window.SCRIBBLE_DOODLES[name].d.split(/(?=M)/)[0];
+
 const rotate = ([x, y], deg) => {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   return [x * c - y * s, x * s + y * c];
@@ -40,7 +50,7 @@ export function createPhone(svg, { onPickUp, onClunk } = {}) {
     shake = document.createElementNS(NS, "g");
     shake.setAttribute("class", "shake");
     svg.appendChild(shake);
-    doodleAt(shake, "telephoneBody", { px, pen, seed: 2 });
+    solid(doodleAt(shake, "telephoneBody", { px, pen, seed: 2 }), outlineOf("telephoneBody"));
     cordPath = document.createElementNS(NS, "path");
     cordPath.setAttribute("class", "cord");
     cordPath.setAttribute("stroke-width", String(pen));
@@ -52,6 +62,7 @@ export function createPhone(svg, { onPickUp, onClunk } = {}) {
     handsetG.setAttribute("aria-label", "the handset. press enter to pick up, or drag it up");
     shake.appendChild(handsetG);
     handsetInner = doodleAt(handsetG, "telephoneHandset", { px, pen, seed: 3 });
+    solid(handsetInner, outlineOf("telephoneHandset"));
     hitRect = document.createElementNS(NS, "rect");
     hitRect.setAttribute("class", "hit");
     ["x:4", "y:10", "width:112", "height:44"].forEach((kv) => { const [k, v] = kv.split(":"); hitRect.setAttribute(k, v); });

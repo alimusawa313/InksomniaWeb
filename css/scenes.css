@@ -84,13 +84,17 @@ html.in-day .night-clock { opacity: 0; }
 .hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: calc(var(--head-h) + 5svh) var(--margin) 0; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 4; pointer-events: none; background: linear-gradient(to bottom, rgba(31, 63, 209, 0), var(--night)); }
 .hero-sky, .hero-front { position: absolute; inset: 0; pointer-events: none; }
-.hero-sky { z-index: 1; } .hero-front { z-index: 3; } .hero-title, .hero-text { position: relative; z-index: 4; }
+.hero-sky { z-index: 1; } .hero-front { z-index: 3; } .hero-title, .hero-text { position: relative; z-index: 5; }
 .layer { position: absolute; max-width: none; height: auto; will-change: transform; user-select: none; -webkit-user-drag: none; }
 .hero-title { margin: 0; line-height: 0.8; }
 .hero-title span { display: inline-block; white-space: nowrap; font: 700 min(11.2vw, 19svh)/0.85 var(--font); letter-spacing: -0.01em; text-shadow: 0 0 34px rgba(12, 27, 120, 0.6); }
 .hero-text { max-width: min(19em, 38vw); margin-top: clamp(14px, 3svh, 40px); text-shadow: 0 0 14px var(--night), 0 0 4px var(--night); }
 .hero-text .lead { font-size: clamp(22px, min(1.75vw, 3.1svh), 42px); line-height: 1.22; margin: 0 0 0.6em; }
 .hero-text .kicker { margin-bottom: 0.7em; }
+/* Apple's own badge, as Apple draws it: never recoloured, redrawn or stretched */
+.store-badge { display: inline-block; margin-top: clamp(16px, 2.4svh, 28px); line-height: 0; border-radius: 9px; }
+.store-badge img { width: clamp(150px, 11vw, 190px); height: auto; }
+.store-badge:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 .clock { font-weight: 700; margin: 0; font-size: clamp(22px, 1.6vw, 40px); }
 /* wide screens: the window and the moon behind her head, the sofa running off the right edge */
 .l-window { left: 47vw; top: calc(var(--head-h) + 2svh); width: min(48vw, 92svh); -webkit-mask-image: radial-gradient(ellipse 66% 64% at 52% 48%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 66% 64% at 52% 48%, #000 60%, transparent 100%); }
@@ -121,7 +125,12 @@ html.in-day .night-clock { opacity: 0; }
   .hero { min-height: 100svh; padding-top: calc(var(--head-h) + 2px); }
   .hero-title span { font-size: min(11vw, 22svh); }
   .hero-text { max-width: 46vw; }
-  .hero-text .lead { font-size: 20px; }
+  .hero-text .lead { font-size: 20px; margin-bottom: 0.4em; }
+  .hero-title span { font-size: min(9.5vw, 19svh); }
+  .hero-text .store-badge { margin-top: 10px; }
+  .hero-text .store-badge img { width: 120px; }
+  .l-far { top: auto; bottom: -38svh; } .l-near { top: auto; bottom: -52svh; }
+  #hero .acc { display: none; }
   .l-window { left: 52vw; top: 20svh; width: 44vw; }
   .l-girl { left: 46vw; bottom: -10svh; width: 56vw; }
   .scroll-hint { display: none; }
