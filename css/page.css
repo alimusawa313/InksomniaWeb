@@ -1,0 +1,231 @@
+/* ---------- the inner pages: pricing, faq, about, wind-down ----------
+   The same night as the home page, seen from the daylight side: cream paper, ink-blue pen,
+   Gaegu, stippled grain. Loaded after tokens.css, base.css and below.css (washing line, slips). */
+:root { --night: #1F3FD1; --night-deep: #0C1B78; --cream: #FBFBF8; --star: #FFE89A; --margin: 30px; --head-h: 96px; }
+@media (max-width: 340px) { :root { --margin: 20px; } }
+
+html.pg-day { background: var(--cream); }
+html.pg-night { background: var(--night); }
+.pg-day body { --ink: var(--night); --paper: var(--cream); }
+.pg-night body { --ink: var(--cream); --paper: var(--night); }
+body { position: relative; overflow-x: clip; }
+html { scroll-behavior: auto; }
+.cream { --ink: var(--night); --paper: var(--cream); color: var(--ink); background: var(--cream); }
+.night { --ink: var(--cream); --paper: var(--night); color: var(--ink); background: var(--night); }
+
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.07; background: url("../assets/art/grain.webp") 0 0 / 256px 256px; }
+.skip { z-index: 100; }
+
+/* ---------- the header: a name and a luggage tag on a string (same as the home page's) ---------- */
+.site-head { position: absolute; z-index: 40; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(14px + env(safe-area-inset-top)) var(--margin) 0; color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 10px 4px 0; text-decoration: none; font: 700 clamp(26px, 2.2vw, 40px)/1 var(--font); color: inherit; }
+.logo-moon { width: 40px; height: 34px; flex: none; }
+.tag { position: relative; display: block; margin-top: -14px; padding-top: 34px; text-decoration: none; color: inherit; transform-origin: 50% 0; animation: tag-sway 5.5s ease-in-out infinite; }
+.tag:hover, .tag:focus-visible { animation-duration: 1.4s; }
+.tag-string { position: absolute; left: 50%; top: 0; z-index: 1; width: 12px; height: 40px; margin-left: -6px; color: inherit; }
+.tag-body { position: relative; display: block; white-space: nowrap; min-width: 92px; min-height: 48px; padding: 12px 22px 8px; font: 700 clamp(26px, 2vw, 30px)/1.1 var(--font); text-align: center; color: var(--paper); }
+.tag-body .fill { fill: var(--ink); }
+.tag-body .scribble-hand, .tag-body .scribble-hand path { color: var(--ink); }
+.tag-hole { position: absolute; left: 50%; top: 4px; width: 11px; height: 9px; margin-left: -6px; background: var(--paper); border-radius: 55% 45% 50% 42% / 50% 58% 42% 50%; transform: rotate(-8deg); }
+@keyframes tag-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .tag { animation: none; } }
+@media (max-width: 400px) { .logo { font-size: 22px; gap: 5px; } .logo-moon { width: 30px; height: 26px; } .tag-body { min-width: 74px; padding: 12px 14px 8px; font-size: 24px; } }
+
+/* ---------- sections ---------- */
+.pg-day main, .pg-night main { position: relative; z-index: 2; }
+.sec { padding: clamp(46px, 6vw, 90px) 0 clamp(24px, 4vw, 60px); }
+.pg-head { padding-top: calc(var(--head-h) + clamp(14px, 4vw, 70px)); padding-bottom: clamp(10px, 2vw, 30px); }
+.pg-head h1 { font-size: clamp(52px, min(8vw, 15svh), 130px); line-height: 0.92; margin: 0 0 0.28em; max-width: 11em; }
+.pg-head .kicker { margin-bottom: 1.1em; }
+.lede { font-size: clamp(26px, 2.1vw, 40px); line-height: 1.2; max-width: 24em; }
+.sec h2 { font-size: clamp(38px, 5vw, 80px); line-height: 0.98; margin: 0 0 0.4em; max-width: 14em; }
+.sec p { max-width: 34em; }
+.sec .page > p:not(.kicker):not(.fine) { font-size: clamp(24px, 1.7vw, 32px); line-height: 1.25; }
+.sec .page > p.fine, .fine { font-size: 0.78em; opacity: 0.88; }
+.two { display: grid; gap: clamp(30px, 5vw, 70px); align-items: center; }
+@media (min-width: 820px) { .two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .two.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+
+/* the little hand-drawn label above a heading */
+.kicker { position: relative; display: inline-block; margin: 0 0 0.9em; padding-bottom: 8px; font: 700 clamp(22px, 1.5vw, 34px)/1.1 var(--font); letter-spacing: 0.02em; }
+.kicker .kick-line { position: absolute; left: 0; bottom: -4px; width: 100%; height: 14px; color: currentColor; }
+.kicker:not(.drawn) { text-decoration: underline wavy; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+
+/* a taped picture: the app's stippled art, cut to a lumpy outline */
+.taped { position: relative; margin: 0; justify-self: center; width: min(100%, 520px); }
+.taped .pic { position: relative; }
+.taped img { width: 100%; height: auto; }
+.taped figcaption { margin: 16px 6px 0; font-size: 0.85em; line-height: 1.15; opacity: 0.92; }
+.taped .tape { position: absolute; z-index: 4; width: 84px; height: 40px; color: var(--ink); }
+.taped .tape-a { left: 6%; top: -16px; transform: rotate(-9deg); }
+.taped .tape-b { right: 5%; top: -14px; transform: rotate(7deg); }
+.taped .tape .fill { fill: var(--cream); }
+.tilt-l { transform: rotate(-1.4deg); } .tilt-r { transform: rotate(1.3deg); }
+
+/* a drawn mark inside text: tick, arrow */
+.mark { display: inline-block; flex: none; color: var(--ink); }
+.mark.tick { width: 30px; height: 26px; }
+
+/* ---------- the price slips, on every page ---------- */
+.slips .track { justify-content: center; }
+.slips .peg-item { width: clamp(250px, 26vw, 360px); }
+.slips .peg-item > a, .slips .peg-item > .year-note { position: relative; }
+@media (min-width: 1800px) { .slips .peg-item { width: clamp(300px, 20vw, 440px); } }
+@media (max-width: 899px) {
+  .slips .track { flex-direction: column; align-items: center; width: 100%; min-width: 0; gap: 26px; padding: 0 var(--margin) 30px; }
+  .slips .lineart, .slips .peg { display: none; }
+  .slips .track .peg-item { width: min(100% - 16px, 340px); padding-top: 38px; }
+  .slips .peg-item::before { content: ""; position: absolute; left: 50%; top: 0; height: 44px; border-left: 2.5px solid currentColor; transform: rotate(3deg); transform-origin: top; }
+  .slips .peg-item:nth-child(2)::before { transform: rotate(-4deg); }
+  .slips .slip { margin-top: 0; }
+  .slips.line-scroll { overflow: visible; cursor: auto; }
+}
+.slips-wrap h2 { margin-bottom: 0.2em; }
+.slips-foot { text-align: center; }
+.slips-foot p { margin-inline: auto; }
+
+/* ---------- the app store badge ---------- */
+.store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
+.store-badge img { width: clamp(150px, 11vw, 190px); height: auto; }
+.store-badge:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: clamp(20px, 3vw, 36px); }
+.badge-row .note { margin: 0; }
+
+/* ---------- pricing: free and plus, side by side ---------- */
+.plans { display: grid; gap: clamp(34px, 4vw, 56px); margin-top: clamp(28px, 4vw, 50px); }
+@media (min-width: 820px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.plan { position: relative; padding: clamp(28px, 3vw, 44px) clamp(26px, 3vw, 44px) clamp(30px, 3vw, 46px); }
+.plan h3 { font-size: clamp(38px, 3.6vw, 56px); margin-bottom: 0.15em; }
+.plan .plan-sub { font-size: 0.85em; margin: 0 0 1em; opacity: 0.92; }
+.plan ul { display: grid; gap: 14px; }
+.plan li { display: flex; align-items: flex-start; gap: 14px; font-size: clamp(24px, 1.6vw, 30px); line-height: 1.15; }
+.plan li .mark { margin-top: 3px; }
+.plan.plus .tape { position: absolute; z-index: 4; width: 84px; height: 40px; top: -16px; left: 50%; margin-left: -42px; transform: rotate(-3deg); color: var(--ink); }
+.plan.plus .tape .fill { fill: var(--cream); }
+.plan.free { transform: rotate(-0.8deg); } .plan.plus { transform: rotate(0.7deg); }
+.good-to-know { display: grid; gap: 22px; margin-top: 26px; }
+.good-to-know li { font-size: clamp(24px, 1.7vw, 32px); line-height: 1.22; max-width: 36em; padding-left: 0; }
+.good-to-know strong { font-weight: 700; }
+
+/* ---------- faq ---------- */
+.qs { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: clamp(20px, 2.4vw, 30px); margin-top: clamp(10px, 2vw, 24px); max-width: 940px; }
+.q { position: relative; }
+.q summary { display: flex; align-items: center; gap: 16px; padding: 20px clamp(20px, 3vw, 34px) 16px; font: 700 clamp(26px, 2.2vw, 36px)/1.12 var(--font); cursor: pointer; list-style: none; min-height: 64px; }
+.q summary::-webkit-details-marker { display: none; }
+.q summary .mark { width: 30px; height: 20px; margin-top: 2px; transition: transform 0.25s ease; }
+.q[open] summary .mark { transform: rotate(90deg); }
+.q summary:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.q .a { padding: 2px clamp(20px, 3vw, 34px) clamp(22px, 2.4vw, 30px) calc(clamp(20px, 3vw, 34px) + 46px); font-size: clamp(24px, 1.6vw, 30px); line-height: 1.26; }
+.q .a p { margin: 0 0 0.7em; max-width: 34em; }
+.q .a p:last-child { margin-bottom: 0; }
+@media (max-width: 520px) { .q .a { padding-left: clamp(20px, 3vw, 34px); } }
+@media (prefers-reduced-motion: reduce) { .q summary .mark { transition: none; } }
+
+/* ---------- about: a night as a line with times along it ---------- */
+.night-line { position: relative; margin-top: clamp(28px, 4vw, 50px); max-width: 900px; padding-left: 74px; }
+.night-line ol { display: grid; gap: clamp(26px, 3vw, 40px); }
+.night-line .nl-rule { position: absolute; left: 0; top: 0; width: 30px; height: 100%; color: var(--ink); }
+.night-line li { position: relative; }
+.night-line li .nl-time { position: relative; display: inline-block; margin-bottom: 4px; font: 700 clamp(24px, 1.7vw, 30px)/1.1 var(--font); }
+.night-line li .nl-dot { position: absolute; left: -77px; top: -2px; width: 40px; height: 40px; color: var(--ink); }
+.night-line li p { margin: 0; font-size: clamp(24px, 1.7vw, 30px); line-height: 1.25; max-width: 30em; }
+.not-list { display: grid; gap: 18px; margin-top: 18px; max-width: 38em; }
+.not-list li { display: flex; gap: 14px; align-items: flex-start; font-size: clamp(24px, 1.7vw, 30px); line-height: 1.22; }
+.links-row { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }
+.links-row a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- the footer: an ink band with the morning hills rolling down into it ---------- */
+.foot { position: relative; z-index: 1; margin-top: 0; padding: clamp(50px, 7vw, 100px) 0 calc(60px + env(safe-area-inset-bottom)); background: var(--night); color: var(--cream); --ink: var(--cream); --paper: var(--night); }
+.foot-hills { position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: clamp(120px, 16vw, 260px); overflow: hidden; pointer-events: none; }
+.foot-hills .day-art { position: absolute; left: 0; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; }
+.foot-hills::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(rgba(31, 63, 209, 0), var(--night)); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 1.05em; }
+.foot nav + nav { margin-top: 6px; opacity: 0.88; font-size: 0.92em; }
+.foot a { color: var(--cream); display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }
+.foot .copy { margin: 22px 0 0; font-size: 0.8em; opacity: 0.8; }
+.foot .page { position: relative; z-index: 1; }
+
+/* ---------- wind-down: night ink, the drawn breath, three sounds ---------- */
+.wd-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.wd { position: relative; z-index: 1; min-height: 100svh; padding: calc(var(--head-h) + clamp(6px, 3vw, 40px)) 0 clamp(30px, 5vw, 70px); overflow: clip; }
+.wd h1 { font-size: clamp(42px, min(6.4vw, 10.5svh), 96px); line-height: 0.94; margin: 0 0 0.2em; max-width: 12em; }
+.wd .lede { max-width: 26em; margin-bottom: 0; }
+.wd-grid { display: grid; gap: clamp(20px, 4vw, 50px); margin-top: clamp(12px, 3vw, 40px); }
+.breath-box { position: relative; display: grid; place-items: center; width: min(100%, 520px, 54svh); aspect-ratio: 1; margin-inline: auto; }
+.breath-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--cream); transform-origin: 50% 50%; will-change: transform; }
+.breath-art .fillring { fill: var(--cream); opacity: 0.1; }
+.breath-guide { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--cream); opacity: 0.35; }
+.breath-say { position: relative; z-index: 2; display: grid; gap: 2px; justify-items: center; text-align: center; padding: 0 12%; }
+.breath-say b { font: 700 clamp(40px, 6vw, 74px)/1 var(--font); }
+.breath-say span { font-size: clamp(24px, 2.4vw, 34px); opacity: 0.9; min-height: 1.2em; }
+.breath-ctl { display: flex; justify-content: center; margin-top: 10px; }
+.sounds { display: grid; gap: 14px; margin-top: clamp(6px, 1vw, 14px); }
+.sounds h2 { font-size: clamp(34px, 4vw, 60px); margin: 0; }
+.sounds .lede { font-size: clamp(24px, 1.7vw, 30px); }
+.sound-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 28px); margin-top: 10px; }
+.snd { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 130px; padding: 14px 8px 12px; text-align: center; font: 700 clamp(24px, 2vw, 30px)/1.05 var(--font); color: var(--ink); }
+.snd .snd-art { width: 64px; height: 54px; color: var(--ink); }
+.snd[aria-pressed="true"] .fill { fill: var(--cream); }
+.snd[aria-pressed="true"] { color: var(--night); }
+.snd[aria-pressed="true"] .snd-art, .snd[aria-pressed="true"] .scribble-hand, .snd[aria-pressed="true"] .scribble-hand path { color: var(--night); }
+.snd small { display: block; font: 400 0.7em/1 var(--font); opacity: 0.85; }
+.snd:hover, .snd:focus-visible { transform: rotate(-1.5deg) translateY(-2px); }
+.snd { transition: transform 0.2s ease; }
+.sound-note { min-height: 2.4em; margin: 6px 0 0; font-size: clamp(22px, 1.5vw, 28px); line-height: 1.2; opacity: 0.92; }
+.pause { position: relative; padding: 8px 26px 6px; font: 700 26px/1.1 var(--font); color: var(--ink); }
+.wd-ground { position: absolute; z-index: -1; left: -6vw; bottom: -2px; width: 112vw; max-width: none; height: clamp(130px, 17vw, 270px); object-fit: cover; object-position: 50% 100%; opacity: 0.5; pointer-events: none; }
+@media (min-width: 900px) and (min-height: 640px) {
+  .wd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /* a phone on its side: the words on the left, the breath beside them, the sounds under the words */
+  .wd { min-height: 0; padding-top: calc(var(--head-h) - 18px); padding-bottom: clamp(70px, 10vw, 110px); }
+  .wd .page { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 50px); align-content: start; }
+  .wd .page > .kicker, .wd .page > h1, .wd .page > .lede { grid-column: 1; }
+  .wd-grid { display: contents; }
+  .wd .breath { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+  .wd .sounds { grid-column: 1; grid-row: 4; margin-top: 14px; }
+  .wd h1 { font-size: clamp(34px, 6vw, 56px); }
+  .wd .lede { font-size: clamp(20px, 2.6vw, 26px); }
+  .breath-box { width: min(100%, 250px, 62svh); }
+  .sounds h2 { font-size: 34px; }
+  .sounds .lede { display: none; }
+  .wd .page > .kicker { justify-self: start; }
+  .wd .breath { margin-top: 30px; }
+}
+.soft-link { text-align: left; }
+.soft-link .big-p { max-width: 20em; }
+.noscript { position: static; padding: 12px var(--margin); }
+.bare { margin: 0; }
+
+
+/* people who prefer less motion: the shapes sit still, the words still change */
+@media (prefers-reduced-motion: reduce) { .tilt-l, .tilt-r { transform: none; } }
+
+/* a big drawing of the app's moon beside the heading */
+.hero-doodle { justify-self: center; width: min(100%, 420px); aspect-ratio: 390 / 236; color: var(--ink); }
+@media (max-width: 819px) { .hero-doodle { width: min(72%, 300px); justify-self: start; } }
+.slips-foot .badge-row { justify-content: center; }
+.slips-wrap { padding-top: 0; }
+
+/* room above the footer for the morning hills to roll down into the ink */
+.pg-day main, .day-rest { padding-bottom: clamp(110px, 15vw, 240px); }
+.soft-link .fine { margin-top: 26px; }
+.breath-say b { font-size: clamp(28px, 3.4vw, 46px); white-space: nowrap; }
+.breath-say span { font-size: clamp(22px, 2vw, 30px); }
+.breath-say { padding: 0; }
+.snd { padding: 22px 20px 20px; gap: 8px; min-height: 144px; font-size: clamp(24px, 2vw, 28px); }
+.wd { padding-bottom: clamp(130px, 17vw, 270px); }
+
+/* narrow phones: the three sounds sit one under another, a picture and its name side by side */
+@media (max-width: 480px), (max-height: 520px) and (orientation: landscape) {
+  .sound-row { grid-template-columns: 1fr; gap: 14px; }
+  .snd { grid-auto-flow: column; justify-content: start; justify-items: start; align-items: center; gap: 18px; min-height: 66px; padding: 10px 28px; text-align: left; }
+  .snd .snd-art { width: 56px; height: 48px; }
+}
+
+@media (min-width: 820px) { .two.text-wide { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+@media (min-width: 1800px) { .page { width: min(100% - 2 * var(--margin), 1500px); } .track { padding-inline: max(var(--margin), calc((100vw - 1500px) / 2)); } }
+
+/* a taped picture beside the heading is smaller once it sits under it */
+@media (max-width: 819px) { .taped { width: min(100%, 400px); } }
+@media (max-height: 520px) and (orientation: landscape) { .taped { width: min(100%, 300px); } }
