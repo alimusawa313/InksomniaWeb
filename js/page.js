@@ -1,4 +1,4 @@
-// The inner pages (pricing, faq, about, wind-down): the same pen as the home page, reused from
+// The inner pages (pricing, faq, about, wind-down and the three alternative pages): the same pen as the home page, reused from
 // ink.js and below.js. Everything here is plain HTML first; this only draws the hand-made parts.
 import { outline, doodle } from "./ink.js";
 import { setupBelow } from "./below.js";
@@ -47,6 +47,8 @@ function drawNightLine() {
 function drawBoxes() {
   $$(".plan").forEach((el, i) => outline(el, { seed: 300 + i, amp: 0.05, corner: 0.14, pen: 3.4 }));
   $$(".q").forEach((el, i) => outline(el, { seed: 320 + i, amp: 0.07, corner: 0.34, pen: 3 }));
+  $$(".vs-cell.us").forEach((el, i) => outline(el, { seed: 340 + i, amp: 0.05, corner: 0.14, pen: 3 }));
+  $$(".vs-rule").forEach((s, i) => doodle(s, "underline", { seed: 360 + i, pen: 2.4, aspect: "none" }));
   $$(".taped .tape").forEach((s, i) => doodle(s, "tape", { seed: 60 + i, pen: 2.2, fillBody: "tapeBody", aspect: "none" }));
   $$(".plan .tape").forEach((s, i) => doodle(s, "tape", { seed: 66 + i, pen: 2.2, fillBody: "tapeBody", aspect: "none" }));
 }

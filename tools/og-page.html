@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
-/* the 1200x630 preview card for an inner page, made like tools/og.html. Pick the page with ?page=pricing|faq|about|wind-down */
+/* the 1200x630 preview card for an inner page, made like tools/og.html. Pick the page with ?page=pricing|faq|about|wind-down|alt-rosebud|alt-day-one|alt-reflection */
 @font-face { font-family: "Gaegu"; src: url("../fonts/gaegu-Bold.woff2") format("woff2"); font-weight: 700; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1F3FD1; font-family: "Gaegu", cursive; color: #FBFBF8; text-transform: lowercase; font-weight: 700; }
 .art { position: absolute; }
@@ -19,9 +19,13 @@ const P = {
   faq: { t: "faq", s: "questions people ask about the night journal that calls you", art: "kitchen.webp", css: "right:30px;top:-30px;width:470px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)" },
   about: { t: "about", s: "a journal with company, at night", art: "window-moon.webp", css: "right:-30px;top:60px;width:760px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)" },
   "wind-down": { t: "wind-down", s: "breathe slowly. rain, crickets or the sea.", art: "breath-far.webp", css: "right:-40px;top:40px;width:900px;opacity:.9" },
+  "alt-rosebud": { t: "rosebud alternative", s: "an honest side by side. this one phones you.", art: "comic-duo.webp", css: "right:30px;top:-30px;width:470px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)", small: 1 },
+  "alt-day-one": { t: "day one alternative", s: "an honest side by side. this one phones you.", art: "classic-ink.webp", css: "right:-30px;top:90px;width:520px;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 62%,transparent 100%)", small: 1 },
+  "alt-reflection": { t: "reflection alternative", s: "an honest side by side. this one phones you.", art: "girl.webp", css: "right:-70px;top:130px;width:560px", small: 1 },
 };
 const page = new URLSearchParams(location.search).get("page") || "pricing", d = P[page];
 t.textContent = d.t; s.textContent = d.s; if (d.pr) pr.innerHTML = d.pr;
+if (d.small) { const e = document.getElementById("t"); e.style.fontSize = "112px"; e.style.maxWidth = "640px"; e.style.top = "112px"; s.style.top = "360px"; s.style.maxWidth = "560px"; }
 if (page === "wind-down") document.getElementById("t").style.fontSize = "170px";
 const img = new Image(); img.className = "art"; img.src = "../assets/art/" + d.art; img.style.cssText = d.css;
 document.body.insertBefore(img, document.getElementById("t"));

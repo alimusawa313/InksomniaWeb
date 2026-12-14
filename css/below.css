@@ -62,6 +62,7 @@
 .bye { font: 700 clamp(60px, 11vw, 190px)/0.9 var(--font); margin: 0 0 0.3em; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 1.05em; }
 .foot a { display: inline-block; padding: 8px 2px; }
+.foot nav.compared span { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; opacity: 0.8; }
 .copy { margin: 26px 0 0; font-size: 0.8em; opacity: 0.8; }
 .noscript { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 12px var(--margin); background: var(--paper); font-size: 0.8em; z-index: 70; }
 

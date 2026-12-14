@@ -1,4 +1,4 @@
-// Writes the four inner pages (pricing, faq, about, wind-down) as plain static HTML, so the head,
+// Writes the inner pages (pricing, faq, about, wind-down and the three "alternative" pages) as plain static HTML, so the head,
 // the header, the price slips and the footer are the same on all of them.
 // The home page (index.html) is hand-made and is not touched by this.
 //   node tools/build-pages.mjs
@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FAQ } from "./faq-data.mjs";
+import { ALT, US } from "./alt-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://inksomnia.macon.id";
@@ -47,10 +48,10 @@ const breadcrumb = (name, path) => ({
     { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` },
   ],
 });
-const faqPage = () => ({
+const faqPage = (list = FAQ) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a.map(plain).join(" ") } })),
+  mainEntity: list.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a.map(plain).join(" ") } })),
 });
 
 /* ---------- pieces every page shares ---------- */
@@ -143,6 +144,10 @@ const footer = (page) => `  <footer class="foot" id="foot">
         <a href="${SUPPORT}/privacy">privacy</a>
         <a href="${SUPPORT}/support">help</a>
         <a href="${store(page)}">app store</a>
+      </nav>
+      <nav class="compared" aria-label="compared with">
+        <span>compared with:</span>
+${Object.values(ALT).map((a) => `        <a href="${a.path}"${page === a.page ? ' aria-current="page"' : ""}>${a.name.toLowerCase()}</a>`).join("\n")}
       </nav>
       <p class="copy">inksomnia, 2026. come back tonight.</p>
     </div>
@@ -431,7 +436,122 @@ ${footer(page)}
 ` + tail(["/js/page.js", "/js/winddown.js"]);
 };
 
-const pages = { pricing: pricing(), faq: faq(), about: about(), "wind-down": windDown() };
+/** One "alternative" page: who the other app suits, a side by side, when each one wins, a short FAQ. */
+const alternative = (a) => {
+  const page = a.page;
+  const rows = [
+    ["how you journal", a.them.journal, US.journal],
+    ["what you get back", a.them.back, US.back],
+    ["price", a.them.price, US.price],
+    ["platforms", a.them.platforms, US.platforms],
+    ["privacy basics", a.them.privacy, US.privacy],
+  ];
+  const row = ([label, them, us]) => `        <div class="vs-row">
+          <h3>${label}</h3>
+          <div class="vs-cell them"><p class="who">${a.name}</p><p>${linked(them)}</p></div>
+          <div class="vs-cell us"><p class="who">inksomnia</p><p>${linked(us)}</p></div>
+          <svg class="vs-rule" aria-hidden="true" focusable="false"></svg>
+        </div>`;
+  const qs = a.faq.map((q, i) => `        <div class="q"><details${i === 0 ? " open" : ""}>
+          <summary><svg class="mark" data-doodle="arrowRight" aria-hidden="true" focusable="false"></svg><span>${esc(q.q)}</span></summary>
+          <div class="a">${q.a.map((p) => `<p>${linked(p)}</p>`).join("")}</div>
+        </details></div>`).join("\n");
+  const others = Object.values(ALT).filter((o) => o !== a);
+  const art = a.art.tape
+    ? `<figure class="taped ${a.art.tilt}${a.art.h > a.art.w ? " portrait" : ""}">
+        <svg class="tape tape-a" aria-hidden="true" focusable="false"></svg>
+        <svg class="tape tape-b" aria-hidden="true" focusable="false"></svg>
+        <div class="pic"><img src="/assets/art/${a.art.src}" width="${a.art.w}" height="${a.art.h}" loading="lazy" decoding="async" alt="${esc(a.art.alt)}"></div>
+        <figcaption>${a.art.caption}</figcaption>
+      </figure>`
+    : `<figure class="cutout ${a.art.tilt}"><img src="/assets/art/${a.art.src}" width="${a.art.w}" height="${a.art.h}" loading="lazy" decoding="async" alt="${esc(a.art.alt)}"></figure>`;
+  return head({
+    slug: page, path: a.path,
+    title: a.title,
+    description: a.description,
+    ogTitle: a.ogTitle,
+    ogDescription: a.ogDescription,
+    alt: a.ogAlt,
+    schemas: [breadcrumb(`${a.name} alternative`, a.path), faqPage(a.faq)],
+  }) + `<body>
+${header(page)}
+<main id="main">
+
+  <section class="block sec pg-head" aria-labelledby="top-t">
+    <div class="page two">
+      <div>
+        <p class="kicker">${a.name} alternative</p>
+        <h1 id="top-t">${esc(a.h1)}</h1>
+        <p class="lede">${esc(a.opening)}</p>
+      </div>
+      ${art}
+    </div>
+  </section>
+
+  <section class="block sec" id="compare" aria-labelledby="compare-t">
+    <div class="page">
+      <p class="kicker">side by side</p>
+      <h2 id="compare-t">${a.name} and inksomnia, plainly.</h2>
+      <p class="fine vs-note">prices are in US dollars, as of december 2026. they change, so check ${esc(a.name)}'s own page (<a href="${a.site.url}">${a.site.label}</a>) before you decide.</p>
+      <div class="vs">
+${rows.map(row).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <section class="block sec" id="better" aria-labelledby="better-t">
+    <div class="page">
+      <p class="kicker">fair is fair</p>
+      <h2 id="better-t">when ${a.name} is the better pick.</h2>
+      <p class="pick-lead">go with ${esc(a.name)} if</p>
+      <ul class="not-list">
+        ${a.better.map((t) => li(esc(t))).join("\n        ")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block sec" id="fits" aria-labelledby="fits-t">
+    <div class="page">
+      <p class="kicker">and the other way round</p>
+      <h2 id="fits-t">when inksomnia fits better.</h2>
+      <div class="plan plus pick-us">
+        <svg class="tape" aria-hidden="true" focusable="false"></svg>
+        <p class="pick-lead">go with inksomnia if</p>
+        <ul>
+          ${a.fits.map((t) => li(esc(t))).join("\n          ")}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sec" id="questions" aria-labelledby="questions-t">
+    <div class="page">
+      <p class="kicker">questions</p>
+      <h2 id="questions-t">${a.name} and inksomnia, asked.</h2>
+      <div class="qs">
+${qs}
+      </div>
+    </div>
+  </section>
+
+  <section class="block sec" id="small-print" aria-labelledby="small-print-t">
+    <div class="page">
+      <h2 class="sr" id="small-print-t">how this page was checked</h2>
+      <p class="fine">every fact about ${esc(a.name)} on this page was read from its own website, help pages or App Store listing on 14 december 2026. apps change, so look at theirs too. ${esc(a.name)} and the other names on this page belong to their owners, and inksomnia isn't connected to them.</p>
+      <p class="links-row">${others.map((o) => `<a href="${o.path}">inksomnia and ${o.name.toLowerCase()}</a>`).join(" ")}<a href="/pricing/">inksomnia pricing</a></p>
+    </div>
+  </section>
+
+${slips(page, { kicker: "if the call sounds right", heading: "ring ring, tonight.", lead: "free to download, with 3 calls a week. if you want more, plus has a free week or two. it's a journal with company, not therapy." })}
+</main>
+${footer(page)}
+` + tail(["/js/page.js"]);
+};
+
+const pages = {
+  pricing: pricing(), faq: faq(), about: about(), "wind-down": windDown(),
+  ...Object.fromEntries(Object.values(ALT).map((a) => [a.path.replace(/\//g, ""), alternative(a)])),
+};
 for (const [slug, html] of Object.entries(pages)) {
   mkdirSync(join(ROOT, slug), { recursive: true });
   writeFileSync(join(ROOT, slug, "index.html"), html);
