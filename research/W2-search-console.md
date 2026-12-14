@@ -16,11 +16,11 @@ Do this after the DNS for `inksomnia.macon.id` points at GitHub Pages and HTTPS 
 
 ## 3. Submit the sitemap
 
-**Sitemaps**, then enter `sitemap.xml` and press **Submit**. It lists five pages: `/`, `/pricing/`, `/faq/`, `/about/` and `/wind-down/`. `robots.txt` already points at it. Status should read **Success** with 5 discovered pages.
+**Sitemaps**, then enter `sitemap.xml` and press **Submit**. It lists 15 pages: `/`, `/pricing/`, `/faq/`, `/about/`, `/wind-down/`, the three `-alternative` pages, `/questions/` and the six question pages. `robots.txt` already points at it. Status should read **Success** with 15 discovered pages.
 
 ## 4. Ask Google to index the pages
 
-In the **URL inspection** bar, paste each of the five addresses and press **Request indexing**. The app's other pages are not in this repo, so there is nothing else to submit.
+In the **URL inspection** bar, paste each of the 15 addresses and press **Request indexing** (Google limits how many you can request a day, so do the home page, `/questions/` and the question pages first). The app's other pages are not in this repo, so there is nothing else to submit.
 
 ## 5. Check the rich results
 
