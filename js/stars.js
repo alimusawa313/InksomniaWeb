@@ -23,6 +23,8 @@ export function startStars(canvas, { still = false } = {}) {
     seed();
   }
   function frame(t) {
+    // 24 frames a second is plenty for twinkling, and nothing at all once it is daytime
+    if (!still && (t - last < 41 || document.documentElement.classList.contains("in-day"))) { raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
     ctx.clearRect(0, 0, w, h);
     for (const s of stars) {

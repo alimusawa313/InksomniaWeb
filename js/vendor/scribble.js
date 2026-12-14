@@ -1,4 +1,4 @@
-// Vendored from the app repo (marketing/kit/scribble.js, origin/main), unchanged. Not minified.
+// Vendored from the app repo (marketing/kit/scribble.js, origin/main). Changed here: shaky() measures each stroke once. Not minified.
 // The app's pen, for the films: a doodle from doodles.js drawn as a wobbly pen line, the way
 // ScribbleStroke draws it on the phone. Everything is seeded, so every frame renders the same.
 //
@@ -43,33 +43,49 @@
     return d.split(/(?=M)/).map((part) => part.trim()).filter(Boolean);
   }
 
+  /** Points along a stroke and the sideways direction at each, measured once and shared by
+   *  every hand (the site's change: measuring was most of the page's start-up time). */
+  const MAX_POINTS = 220;
+  const samples = new Map();
+  function sample(d) {
+    if (samples.has(d)) return samples.get(d);
+    const path = measuringPath(d);
+    const length = path.getTotalLength();
+    const step = Math.max(1.2, Math.min(4, length / 60), length / MAX_POINTS);
+    const count = Math.max(2, Math.ceil(length / step));
+    const pts = [];
+    for (let index = 0; index <= count; index += 1) {
+      const here = path.getPointAtLength((length * index) / count);
+      pts.push([here.x, here.y]);
+    }
+    const normals = pts.map((_, i) => {
+      const a = pts[Math.min(count, i + 1)], b = pts[Math.max(0, i - 1)];
+      const nx = -(a[1] - b[1]), ny = a[0] - b[0];
+      const size = Math.hypot(nx, ny) || 1;
+      return [nx / size, ny / size];
+    });
+    const out = { length, count, pts, normals };
+    samples.set(d, out);
+    return out;
+  }
+
   /** One stroke traced by a hand that shakes a little: points along it, each pushed sideways by
    *  a smooth seeded wobble of about `tremor` units. */
   function shaky(d, seed, tremor) {
-    const path = measuringPath(d);
-    const length = path.getTotalLength();
-    const step = Math.max(1.2, Math.min(4, length / 60));
-    const count = Math.max(2, Math.ceil(length / step));
+    const { length, count, pts, normals } = sample(d);
     const next = random(seed);
     const phaseA = next() * Math.PI * 2;
     const phaseB = next() * Math.PI * 2;
     const waveA = 0.05 + next() * 0.05;
     const waveB = 0.13 + next() * 0.08;
-    const points = [];
+    let out = "M";
     for (let index = 0; index <= count; index += 1) {
       const at = (length * index) / count;
-      const here = path.getPointAtLength(at);
-      const ahead = path.getPointAtLength(Math.min(length, at + 0.5));
-      const behind = path.getPointAtLength(Math.max(0, at - 0.5));
-      let nx = -(ahead.y - behind.y);
-      let ny = ahead.x - behind.x;
-      const size = Math.hypot(nx, ny) || 1;
-      nx /= size;
-      ny /= size;
       const push = tremor * (0.65 * Math.sin(at * waveA + phaseA) + 0.35 * Math.sin(at * waveB + phaseB));
-      points.push([here.x + nx * push, here.y + ny * push]);
+      const x = pts[index][0] + normals[index][0] * push, y = pts[index][1] + normals[index][1] * push;
+      out += (index ? " L" : "") + x.toFixed(2) + " " + y.toFixed(2);
     }
-    return "M" + points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(" L");
+    return out;
   }
 
   function element(target) {

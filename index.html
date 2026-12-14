@@ -62,6 +62,13 @@
 </script>
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader-in">
+    <svg class="loader-ring" viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 39 C12 28 19 19 30 22 C37 24 38 31 45 32 C56 34 66 34 77 32 C83 31 84 24 91 22 C102 19 108 28 104 39 C100 46 91 44 87 40 C75 42 46 42 35 40 C30 45 21 46 17 39"/><path d="M21 96 C18 80 25 62 35 53 C50 48 73 47 88 52 C98 62 103 80 100 95 C76 100 46 99 21 96"/><path d="M61 62 C51 61 46 69 48 77 C51 86 67 88 73 79 C77 70 71 61 59 63"/></svg>
+    <span>inksomnia.</span>
+    <small>dialling<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></small>
+  </div>
+</div>
 <a class="skip" href="#six">skip the night, go to the daylight</a>
 <div class="grain" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -256,7 +263,19 @@
 <script src="js/vendor/scribble.js" defer></script>
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/vendor/lenis.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
+<script>
+  (function () {
+    var done = false, el = document.getElementById("loader");
+    function lift() { if (done) return; done = true; el.classList.add("gone"); setTimeout(function () { el.remove(); }, 600); }
+    // look every tenth of a second: the first screen's pictures and the hand-drawn font
+    var imgs = [].slice.call(document.querySelectorAll("#hero img"));
+    var tick = setInterval(function () {
+      var ready = imgs.every(function (i) { return i.complete; }) && (!document.fonts || document.fonts.status === "loaded");
+      if (ready) { clearInterval(tick); setTimeout(lift, 120); }
+    }, 100);
+    setTimeout(lift, 4000);
+  })();
+</script>
 </body>
 </html>

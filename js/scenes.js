@@ -85,7 +85,7 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
       const el = document.getElementById(id);
       const tl = gsap.timeline({ defaults: { ease: "none" } });
       build(tl, el);
-      return ScrollTrigger.create({ trigger: el, ...range, scrub: 0.7, animation: tl, invalidateOnRefresh: true, ...extra });
+      return ScrollTrigger.create({ trigger: el, ...range, scrub: true, animation: tl, invalidateOnRefresh: true, ...extra });
     };
 
     // 1. it calls you
