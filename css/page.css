@@ -40,8 +40,8 @@ html { scroll-behavior: auto; }
 .lede { font-size: clamp(26px, 2.1vw, 40px); line-height: 1.2; max-width: 24em; }
 .sec h2 { font-size: clamp(38px, 5vw, 80px); line-height: 0.98; margin: 0 0 0.4em; max-width: 14em; }
 .sec p { max-width: 34em; }
-.sec .page > p:not(.kicker):not(.fine) { font-size: clamp(24px, 1.7vw, 32px); line-height: 1.25; }
-.sec .page > p.fine, .fine { font-size: 0.78em; opacity: 0.88; }
+.sec :is(.page, .sec-body) > p:not(.kicker):not(.fine) { font-size: clamp(24px, 1.7vw, 32px); line-height: 1.25; }
+.sec :is(.page, .sec-body) > p.fine, .fine { font-size: 0.78em; opacity: 0.88; }
 .two { display: grid; gap: clamp(30px, 5vw, 70px); align-items: center; }
 @media (min-width: 820px) { .two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .two.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
 
@@ -66,7 +66,7 @@ html { scroll-behavior: auto; }
 .mark.tick { width: 30px; height: 26px; }
 
 /* ---------- the price slips, on every page ---------- */
-.slips .track { justify-content: center; }
+.slips .track { justify-content: flex-start; }
 .slips .peg-item { width: clamp(250px, 26vw, 360px); }
 .slips .peg-item > a, .slips .peg-item > .year-note { position: relative; }
 @media (min-width: 1800px) { .slips .peg-item { width: clamp(300px, 20vw, 440px); } }
@@ -80,8 +80,7 @@ html { scroll-behavior: auto; }
   .slips.line-scroll { overflow: visible; cursor: auto; }
 }
 .slips-wrap h2 { margin-bottom: 0.2em; }
-.slips-foot { text-align: center; }
-.slips-foot p { margin-inline: auto; }
+.slips-foot { text-align: left; }
 
 /* ---------- the app store badge ---------- */
 .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
@@ -203,8 +202,8 @@ html { scroll-behavior: auto; }
 
 /* a big drawing of the app's moon beside the heading */
 .hero-doodle { justify-self: center; width: min(100%, 420px); aspect-ratio: 390 / 236; color: var(--ink); }
-@media (max-width: 819px) { .hero-doodle { width: min(72%, 300px); justify-self: start; } }
-.slips-foot .badge-row { justify-content: center; }
+@media (max-width: 819px) { .hero-doodle { display: none; } }
+.slips-foot .badge-row { justify-content: flex-start; }
 .slips-wrap { padding-top: 0; }
 
 /* room above the footer for the morning hills to roll down into the ink */
@@ -249,7 +248,7 @@ html { scroll-behavior: auto; }
 .vs-row:last-child { padding-bottom: 0; }
 .vs-row:last-child .vs-rule { display: none; }
 .pick-lead { margin: 0 0 0.7em; font-size: clamp(24px, 1.7vw, 32px); line-height: 1.2; }
-.sec .page > .pick-lead { max-width: 34em; }
+.sec :is(.page, .sec-body) > .pick-lead { max-width: 34em; }
 .plan.pick-us { max-width: 860px; margin-top: clamp(18px, 3vw, 30px); }
 .plan.pick-us .pick-lead { margin-bottom: 0.9em; opacity: 0.92; }
 
@@ -257,10 +256,10 @@ html { scroll-behavior: auto; }
 .answer { max-width: 26em; }
 .answer p { margin: 0 0 0.55em; max-width: none; }
 .answer p:last-child { margin-bottom: 0; }
-.answer a, .sec .page > p a, .q-steps a, .not-list a, .plan a, .night a { text-decoration-thickness: 2px; }
-.sec .page > ul + p, .sec .page > ol + p, .sec .page > div + p { margin-top: 1.1em; }
-.sec .page > p + p { margin-top: 0.9em; }
-.sec .page > p + ul, .sec .page > p + ol, .sec .page > p + .note-grid { margin-top: 18px; }
+.answer a, .sec :is(.page, .sec-body) > p a, .q-steps a, .not-list a, .plan a, .night a { text-decoration-thickness: 2px; }
+.sec :is(.page, .sec-body) > ul + p, .sec :is(.page, .sec-body) > ol + p, .sec :is(.page, .sec-body) > div + p { margin-top: 1.1em; }
+.sec :is(.page, .sec-body) > p + p { margin-top: 0.9em; }
+.sec :is(.page, .sec-body) > p + ul, .sec :is(.page, .sec-body) > p + ol, .sec :is(.page, .sec-body) > p + .note-grid { margin-top: 18px; }
 .mark.arrowRight { width: 30px; height: 20px; margin-top: 5px; }
 
 /* numbered steps, small */
@@ -275,7 +274,7 @@ html { scroll-behavior: auto; }
 .big-steps li { position: relative; padding-left: clamp(64px, 8vw, 104px); counter-increment: bs; }
 .big-steps li::before { content: counter(bs); position: absolute; left: 0; top: -0.12em; width: clamp(50px, 6vw, 80px); text-align: center; font: 700 clamp(58px, 7vw, 96px)/1 var(--font); color: var(--star); }
 .big-steps p { margin: 0; font-size: clamp(25px, 1.8vw, 32px); line-height: 1.22; max-width: 30em; }
-.band .page > p { color: var(--cream); }
+.band :is(.page, .sec-body) > p { color: var(--cream); }
 
 /* prompts, as loose notes */
 .note-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: clamp(22px, 2.6vw, 34px); max-width: 1000px; }
@@ -323,3 +322,19 @@ html { scroll-behavior: auto; }
 .q-link:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .nt, .q-card, .q-link { transform: none !important; } }
 @media (max-width: 480px) { .big-steps li { padding-left: 62px; } .q-steps li { padding-left: 50px; } }
+
+/* ---------- one layout for every text section ----------
+   Wide screens: the label and heading on the left, sticking while you read, the words on the right.
+   Narrow screens: one column, as before. */
+.sec-head h2 { margin-bottom: 0.4em; }
+@media (min-width: 1100px) {
+  .page.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: clamp(50px, 5vw, 110px); align-items: start; }
+  .split .sec-head { position: sticky; top: calc(var(--head-h) + 24px); }
+  .split .sec-head h2 { font-size: clamp(44px, 4vw, 72px); margin-bottom: 0; }
+  .split .sec-body > :first-child { margin-top: 0; }
+  .split .sec-body { padding-top: clamp(30px, 2.6vw, 48px); }
+}
+/* the sound note under the sounds, quieter */
+.wd-fine { margin: 14px 0 0; max-width: 30em; }
+/* the wind-down's cream ending would otherwise paint over the hills that roll into the footer */
+.pg-night .foot { z-index: 3; }

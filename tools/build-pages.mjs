@@ -196,7 +196,6 @@ ${header(page)}
     </div>
   </section>
 
-${slips(page, { kicker: "plus, on a washing line", heading: "three ways to have plus.", lead: "2 weeks free on the yearly plan, 1 week on the monthly. the weekly plan has no free trial." })}
   <section class="block sec" id="compare" aria-labelledby="compare-t">
     <div class="page">
       <p class="kicker">free and plus</p>
@@ -228,6 +227,7 @@ ${slips(page, { kicker: "plus, on a washing line", heading: "three ways to have 
     </div>
   </section>
 
+${slips(page, { kicker: "plus, on a washing line", heading: "three ways to have plus.", lead: "2 weeks free on the yearly plan, 1 week on the monthly. the weekly plan has no free trial." })}
   <section class="block sec" id="know" aria-labelledby="know-t">
     <div class="page">
       <p class="kicker">the small print, said plainly</p>
@@ -240,7 +240,6 @@ ${slips(page, { kicker: "plus, on a washing line", heading: "three ways to have 
         <li><strong>if you stop.</strong> you go back to 3 calls a week. everything you've made stays yours.</li>
       </ul>
       <p class="fine">more answers are on the <a href="/faq/">faq</a>, and the <a href="${SUPPORT}/support">help page</a> has the rest.</p>
-      <div class="badge-row">${badge(page)}</div>
     </div>
   </section>
 </main>
@@ -366,7 +365,6 @@ ${nights.map(([time, name, text], i) => `        <li><svg class="nl-dot" data-do
         ${li("it's for people who are 13 or older.")}
       </ul>
       <p class="links-row"><a href="/faq/">the faq</a> <a href="${SUPPORT}/privacy">privacy</a> <a href="${SUPPORT}/terms">terms</a> <a href="${SUPPORT}/support">help</a></p>
-      <div class="badge-row">${badge(page)}</div>
     </div>
   </section>
 
@@ -415,6 +413,7 @@ ${header(page)}
             <button class="snd" type="button" data-sound="sea" aria-pressed="false"><svg class="snd-art" data-doodle="seaWaves" data-crop="1" aria-hidden="true" focusable="false"></svg><span>the sea</span></button>
           </div>
           <p class="sound-note" id="sound-note" role="status">tap one to start. nothing plays until you do.</p>
+          <p class="fine wd-fine">a gentle thing to do before sleep, not a treatment. the sounds are made on your device and fade out on their own after 45 minutes.</p>
         </div>
       </div>
     </div>
@@ -422,17 +421,7 @@ ${header(page)}
   </section>
 
   <div class="day-rest cream">
-  <section class="block sec soft-link" id="ready" aria-labelledby="ready-t">
-    <div class="page">
-      <p class="kicker">when you're ready</p>
-      <h2 id="ready-t">it can call you.</h2>
-      <p class="big-p">inksomnia phones you at night. you talk about your day, and by morning it has drawn it. a journal with company, not therapy.</p>
-      <div class="badge-row">${badge(page)}</div>
-      <p class="fine">this page is a gentle thing to do before sleep. it isn't a treatment. the sounds are made on your device, and fade out on their own after 45 minutes.</p>
-    </div>
-  </section>
-
-${slips(page)}
+${slips(page, { kicker: "when you're ready", heading: "it can call you.", lead: "inksomnia phones you at night. you talk about your day, and by morning it has drawn it. a journal with company, not therapy." })}
   </div>
 </main>
 ${footer(page)}
@@ -669,18 +658,7 @@ ${q.sources.map(([name, url]) => `        <li><a href="${url}">${esc(name)}</a><
     </div>
   </section>
 
-  <section class="block sec" id="call" aria-labelledby="call-t">
-    <div class="page">
-      <p class="kicker">only if you like</p>
-      <h2 id="call-t">or let it call you.</h2>
-      <div class="plan plus pick-us">
-        <svg class="tape" aria-hidden="true" focusable="false"></svg>
-        <p>${rich(q.call)}</p>
-      </div>
-    </div>
-  </section>
-
-${slips(page, { kicker: "if the call sounds right", heading: "ring ring, tonight.", lead: "free to download, with 3 calls a week. if you want more, plus has a free week or two." })}</main>
+${slips(page, { kicker: "only if you like", heading: "or let it call you.", lead: rich(q.call) + " free to download, with 3 calls a week." })}</main>
 ${footer(page)}
 ` + tail(["/js/page.js"]);
 };
@@ -734,7 +712,15 @@ const pages = {
   questions: questionsIndex(),
   ...Object.fromEntries(QUESTIONS.map((q) => [q.slug, questionPage(q)])),
 };
-for (const [slug, html] of Object.entries(pages)) {
+/** Puts a section's label and heading in a .sec-head and the rest in a .sec-body, so wide screens can set them side by side.
+ *  Sections that hold something wide (the side by side table, two boxes) stay one column. */
+const split = (html) => html.replace(
+  /(<section class="block sec(?: night band)?" [^>]*>\n    <div class="page">\n)(      <p class="kicker">.*?<\/p>\n      <h2[^>]*>.*?<\/h2>\n)([\s\S]*?)(\n    <\/div>\n  <\/section>)/g,
+  (all, open, headPart, body, close) => /class="(vs|plans)"/.test(body) ? all
+    : `${open.replace('class="page"', 'class="page split"')}      <div class="sec-head">\n${headPart}      </div>\n      <div class="sec-body">\n${body}\n      </div>${close}`);
+
+for (const [slug, rawHtml] of Object.entries(pages)) {
+  const html = split(rawHtml);
   mkdirSync(join(ROOT, slug), { recursive: true });
   writeFileSync(join(ROOT, slug, "index.html"), html);
   console.log(`wrote ${slug}/index.html (${html.length} bytes)`);
