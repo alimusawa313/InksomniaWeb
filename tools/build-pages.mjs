@@ -3,6 +3,7 @@
 // The home page (index.html) is hand-made and is not touched by this.
 //   node tools/build-pages.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
+import { stamp } from "./stamp.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FAQ } from "./faq-data.mjs";
@@ -134,23 +135,38 @@ const slips = (page, { heading = "try plus free.", kicker = "and, if you want mo
 const footer = (page) => `  <footer class="foot" id="foot">
     <div class="foot-hills" aria-hidden="true"><img class="day-art" src="/assets/art/day-hills.webp" width="1600" height="330" alt="" loading="lazy" decoding="async"></div>
     <div class="page">
-      <nav aria-label="the site">
-        <a href="/"${page === "home" ? ' aria-current="page"' : ""}>home</a>
-        <a href="/pricing/"${page === "pricing" ? ' aria-current="page"' : ""}>pricing</a>
-        <a href="/faq/"${page === "faq" ? ' aria-current="page"' : ""}>faq</a>
-        <a href="/questions/"${page === "questions" ? ' aria-current="page"' : ""}>questions</a>
-        <a href="/about/"${page === "about" ? ' aria-current="page"' : ""}>about</a>
-        <a href="/wind-down/"${page === "wind-down" ? ' aria-current="page"' : ""}>wind-down</a>
-      </nav>
-      <nav aria-label="the small print">
-        <a href="${SUPPORT}/terms">terms</a>
-        <a href="${SUPPORT}/privacy">privacy</a>
-        <a href="${SUPPORT}/support">help</a>
-        <a href="${store(page)}">app store</a>
-      </nav>
-      <nav class="compared" aria-label="compared with">
-        <span>compared with:</span>
-${Object.values(ALT).map((a) => `        <a href="${a.path}"${page === a.page ? ' aria-current="page"' : ""}>${a.name.toLowerCase()}</a>`).join("\n")}
+      <nav class="foot-cols" aria-label="the site">
+        <div class="foot-col">
+          <p class="foot-label">inksomnia</p>
+          <ul>
+            <li><a href="/"${page === "home" ? ' aria-current="page"' : ""}>home</a></li>
+            <li><a href="/pricing/"${page === "pricing" ? ' aria-current="page"' : ""}>pricing</a></li>
+            <li><a href="/faq/"${page === "faq" ? ' aria-current="page"' : ""}>faq</a></li>
+            <li><a href="/about/"${page === "about" ? ' aria-current="page"' : ""}>about</a></li>
+            <li><a href="${store(page)}">get the app</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">free to read</p>
+          <ul>
+            <li><a href="/wind-down/"${page === "wind-down" ? ' aria-current="page"' : ""}>wind-down</a></li>
+            <li><a href="/questions/"${page === "questions" ? ' aria-current="page"' : ""}>questions</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">compared with</p>
+          <ul>
+${Object.values(ALT).map((a) => `            <li><a href="${a.path}"${page === a.page ? ' aria-current="page"' : ""}>${a.name.toLowerCase()}</a></li>`).join("\n")}
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">the small print</p>
+          <ul>
+            <li><a href="${SUPPORT}/terms">terms</a></li>
+            <li><a href="${SUPPORT}/privacy">privacy</a></li>
+            <li><a href="${SUPPORT}/support">help</a></li>
+          </ul>
+        </div>
       </nav>
       <p class="copy">inksomnia, 2026. come back tonight.</p>
     </div>
@@ -725,3 +741,4 @@ for (const [slug, rawHtml] of Object.entries(pages)) {
   writeFileSync(join(ROOT, slug, "index.html"), html);
   console.log(`wrote ${slug}/index.html (${html.length} bytes)`);
 }
+stamp();

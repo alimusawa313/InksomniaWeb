@@ -33,10 +33,10 @@
 
 <link rel="preload" href="fonts/gaegu-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/art/girl.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/scenes.css">
-<link rel="stylesheet" href="css/below.css">
+<link rel="stylesheet" href="css/tokens.css?v=34d80277">
+<link rel="stylesheet" href="css/base.css?v=3347cad9">
+<link rel="stylesheet" href="css/scenes.css?v=3f91ec0a">
+<link rel="stylesheet" href="css/below.css?v=d1b7bd17">
 <script>
   /* before first paint: tells the css that scripts are on, and whether the visitor wants less motion */
   (function () {
@@ -251,25 +251,40 @@
     <footer class="foot" id="foot">
       <div class="foot-hills" aria-hidden="true"><img class="day-art" src="assets/art/day-hills.webp" width="1600" height="330" alt="" loading="lazy" decoding="async"></div>
       <div class="page">
-        <nav aria-label="the site">
-          <a href="/" aria-current="page">home</a>
-          <a href="/pricing/">pricing</a>
-          <a href="/faq/">faq</a>
-          <a href="/questions/">questions</a>
-          <a href="/about/">about</a>
-          <a href="/wind-down/">wind-down</a>
-        </nav>
-        <nav aria-label="the small print">
-          <a href="https://nightline-prod.up.railway.app/terms">terms</a>
-          <a href="https://nightline-prod.up.railway.app/privacy">privacy</a>
-          <a href="https://nightline-prod.up.railway.app/support">help</a>
-          <a href="https://apps.apple.com/app/id6839111214?ct=web-home&amp;mt=8">app store</a>
-        </nav>
-        <nav class="compared" aria-label="compared with">
-          <span>compared with:</span>
-          <a href="/rosebud-alternative/">rosebud</a>
-          <a href="/day-one-alternative/">day one</a>
-          <a href="/reflection-alternative/">reflection</a>
+        <nav class="foot-cols" aria-label="the site">
+          <div class="foot-col">
+            <p class="foot-label">inksomnia</p>
+            <ul>
+              <li><a href="/" aria-current="page">home</a></li>
+              <li><a href="/pricing/">pricing</a></li>
+              <li><a href="/faq/">faq</a></li>
+              <li><a href="/about/">about</a></li>
+              <li><a href="https://apps.apple.com/app/id6839111214?ct=web-home&amp;mt=8">get the app</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">free to read</p>
+            <ul>
+              <li><a href="/wind-down/">wind-down</a></li>
+              <li><a href="/questions/">questions</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">compared with</p>
+            <ul>
+              <li><a href="/rosebud-alternative/">rosebud</a></li>
+              <li><a href="/day-one-alternative/">day one</a></li>
+              <li><a href="/reflection-alternative/">reflection</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">the small print</p>
+            <ul>
+              <li><a href="https://nightline-prod.up.railway.app/terms">terms</a></li>
+              <li><a href="https://nightline-prod.up.railway.app/privacy">privacy</a></li>
+              <li><a href="https://nightline-prod.up.railway.app/support">help</a></li>
+            </ul>
+          </div>
         </nav>
         <p class="copy">inksomnia, 2026. come back tonight.</p>
       </div>
@@ -279,11 +294,11 @@
 
 <noscript><p class="noscript">this page plays a slow night with a little javascript. everything it says is written here without it.</p></noscript>
 
-<script src="js/doodles.js" defer></script>
-<script src="js/vendor/scribble.js" defer></script>
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="js/main.js"></script>
+<script src="js/doodles.js?v=dd1a3937" defer></script>
+<script src="js/vendor/scribble.js?v=dc319dc0" defer></script>
+<script src="js/vendor/gsap.min.js?v=28033e44" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=ad33c2df" defer></script>
+<script type="module" src="js/main.js?v=3292af6b"></script>
 <script>
   (function () {
     var done = false, el = document.getElementById("loader");
