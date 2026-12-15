@@ -16,8 +16,8 @@ const STORE = "https://apps.apple.com/app/id6839111214";
 const SUPPORT = "https://nightline-prod.up.railway.app";
 
 /** The App Store link for a page, tagged so App Store Connect shows which page brought the download. */
-// TODO(owner): add the provider token from App Store Connect (pt=...) to every apps.apple.com link on the site.
-const store = (page) => `${STORE}?ct=web-${page}&amp;mt=8`;
+const PROVIDER = "127007234"; // App Store Connect provider id (team "Ali Haidar")
+const store = (page) => `${STORE}?pt=${PROVIDER}&amp;ct=web-${page}&amp;mt=8`;
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const linked = (s) => esc(s).replace(/\[(.+?)\]\((.+?)\)/g, (_, text, url) => `<a href="${url}">${text}</a>`);
@@ -95,7 +95,6 @@ const head = ({ slug, path, title, description, ogTitle, ogDescription, alt, sch
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/below.css">
 <link rel="stylesheet" href="/css/page.css">
-<!-- TODO(owner): add the provider token from App Store Connect (pt=...) to every apps.apple.com link on this page. -->
 ${schemas.map((s) => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2)}\n</script>`).join("\n")}
 </head>
 `;
