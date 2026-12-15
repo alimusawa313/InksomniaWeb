@@ -111,7 +111,7 @@ html.in-day .night-clock { opacity: 0; }
   .hero { min-height: max(100svh, 640px); }
   .hero-title span { font-size: min(calc((100vw - 2 * var(--margin)) / 4), 17svh); }
   .hero-text { max-width: 26em; }
-  .l-window { left: 30vw; top: auto; bottom: 22svh; width: 82vw; }
+  .l-window { left: 30vw; top: auto; bottom: 22svh; width: 82vw; -webkit-mask-image: radial-gradient(ellipse 58% 50% at 52% 54%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 58% 50% at 52% 54%, #000 40%, transparent 100%); }
   .l-far { left: -10vw; bottom: 2svh; width: 130vw; }
   .l-girl { left: -4vw; bottom: -2svh; width: 112vw; }
   .l-near { left: -10vw; bottom: -8svh; width: 130vw; }

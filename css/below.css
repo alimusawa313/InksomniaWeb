@@ -38,6 +38,7 @@
 @keyframes swing { 0% { transform: rotate(-9deg); } 20% { transform: rotate(7deg); } 40% { transform: rotate(-4.5deg); } 60% { transform: rotate(2.6deg); } 80% { transform: rotate(-1.2deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .peg-item figure, .peg-item.swing figure, .peg-item .slip { animation: none; } }
 .swipe { margin-top: 6px; font-size: 0.85em; opacity: 0.8; }
+@media (max-width: 700px) { .line-scroll:not(.slips) .track { padding-bottom: 18px; } .more { margin-top: 34px; } }
 
 /* the price slips */
 .slips .track { justify-content: center; }

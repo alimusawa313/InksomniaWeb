@@ -63,7 +63,7 @@ export function initScenes({ phone, phoneApi, onClock, sound }) {
     heroLayers.forEach(([sel, speed]) => {
       gsap.fromTo(sel, { y: 0 }, { y: () => innerHeight * speed, ease: "none", immediateRender: false, scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
     });
-    gsap.fromTo(".hero-text, .scroll-hint", { y: 0, opacity: 1 }, { y: () => -innerHeight * 0.12, opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: "#hero", start: "top top", end: "60% top", scrub: true } });
+    gsap.fromTo(".hero-text, .scroll-hint", { y: 0, opacity: 1 }, { y: () => -innerHeight * 0.12, opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: "#hero", start: "top top", end: () => (innerWidth < 700 ? "40% top" : "60% top"), scrub: true, invalidateOnRefresh: true } });
   });
   gsap.matchMedia().add(FINE, () => {
     // the pointer moves the layers a little, as if you were leaning
